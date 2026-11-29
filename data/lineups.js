@@ -37,5 +37,24 @@ VFP.lineups = [
       { name: "Gabriel Batistuta" }
     ],
     coach: { name: "Carlos Bilardo" }
+  },
+  {
+    slug: "austria",
+    title: { it: "La migliore Austria di tutti i tempi", en: "Austria's all-time best XI" },
+    formation: "4-2-4",
+    color: "#c8102e", ink: "#ffffff",
+    xi: [
+      { name: "Friedrich Koncilia" },
+      { name: "Gerhard Hanappi" },
+      { name: "Ernst Happel" },
+      { name: "Bruno Pezzey" },
+      { name: "David Alaba" },
+      { name: "Herbert Prohaska" },
+      { name: "Ernst Ocwirk" },
+      { name: "Toni Polster" },
+      { name: "Matthias Sindelar" },
+      { name: "Josef Bican" },
+      { name: "Hans Krankl", player: "krankl" }
+    ]
   }
 ];
