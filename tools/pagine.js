@@ -32,6 +32,8 @@ VFP.roster.forEach(function (s) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/players", s + ".js"), "utf8"), ctx);
 });
 var players = VFP.roster.map(function (s) { return VFP.players[s]; });
+vm.runInContext(fs.readFileSync(path.join(ROOT, "data/lineups.js"), "utf8"), ctx);
+var lineups = VFP.lineups || [];
 
 var T = {
   it: {
@@ -93,7 +95,7 @@ function head(o) {
     '</head>\n<body>\n';
 }
 function foot() {
-  return '<script src="data/roster.js"></script>\n<script src="assets/app.js"></script>\n</body>\n</html>\n';
+  return '<script src="data/roster.js"></script>\n<script src="data/lineups.js"></script>\n<script src="assets/app.js"></script>\n</body>\n</html>\n';
 }
 
 /* elenco giocatori con link veri: serve ai motori per trovare le schede */
@@ -172,6 +174,47 @@ players.forEach(function (p) {
   });
 });
 
+/* formazioni */
+var LU = {
+  it: { title: "Formazioni a tema · " + NAME, desc: "Formazioni a tema di tutti i tempi: undici giocatori, un modulo e il perché di ogni scelta.", h1: "Formazioni", xi: "Gli undici", bench: "Panchina", coach: "Allenatore" },
+  en: { title: "Themed line-ups · " + NAME, desc: "All-time themed line-ups: eleven players, a formation and the reason for each choice.", h1: "Line-ups", xi: "The eleven", bench: "Bench", coach: "Coach" }
+};
+function luList(lang) {
+  return '<ul>' + lineups.map(function (l) {
+    return '<li><a href="' + (lang === "en" ? "en/" : "") + 'formazioni/' + l.slug + '/">' + esc(L(l.title, lang)) + '</a> (' + esc(l.formation) + ')</li>';
+  }).join("") + '</ul>';
+}
+function luName(x, lang) {
+  return x.player && VFP.players[x.player] ? '<a href="' + (lang === "en" ? "en/" : "") + x.player + '/">' + esc(x.name) + '</a>' : esc(x.name);
+}
+if (lineups.length) {
+  ["it", "en"].forEach(function (lang) {
+    var pre = lang === "en" ? "en/" : "";
+    write(pre + "formazioni/index.html", head({
+      lang: lang, base: lang === "en" ? "../../" : "../", title: LU[lang].title, desc: LU[lang].desc,
+      url: url(lang, "formazioni"), it: url("it", "formazioni"), en: url("en", "formazioni"),
+      page: { slug: "formazioni", lang: lang }
+    }) + '<div id="app"><div class="static wrap"><p><a href="' + (pre || "./") + '">' + NAME + '</a></p><h1>' + LU[lang].h1 + '</h1><p>' + esc(LU[lang].desc) + '</p>' + luList(lang) + '</div></div>\n' + foot());
+    lineups.forEach(function (l) {
+      var names = l.xi.map(function (x) { return x.name; });
+      var desc = L(l.title, lang) + " (" + l.formation + "): " + names.join(", ") + ".";
+      var body = '<div id="app"><article class="static wrap"><p><a href="' + pre + 'formazioni/">' + LU[lang].h1 + '</a></p>' +
+        '<h1>' + esc(L(l.title, lang)) + '</h1><p>' + esc(l.formation) + '</p>' +
+        (l.intro ? L(l.intro, lang).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join("") : "") +
+        '<h2>' + LU[lang].xi + '</h2><ol>' + l.xi.map(function (x) { return '<li>' + luName(x, lang) + (x.note ? ': ' + esc(L(x.note, lang)) : "") + '</li>'; }).join("") + '</ol>' +
+        (l.bench && l.bench.length ? '<h2>' + LU[lang].bench + '</h2><p>' + l.bench.map(function (x) { return luName(x, lang); }).join(", ") + '</p>' : "") +
+        (l.coach ? '<h2>' + LU[lang].coach + '</h2><p>' + esc(l.coach.name) + '</p>' : "") +
+        '<h2>' + LU[lang].h1 + '</h2>' + luList(lang) + '</article></div>\n';
+      write(pre + "formazioni/" + l.slug + "/index.html", head({
+        lang: lang, base: lang === "en" ? "../../../" : "../../",
+        title: L(l.title, lang) + " · " + LU[lang].h1 + " · " + NAME, ogTitle: L(l.title, lang), desc: desc.length > 300 ? desc.slice(0, 297) + "..." : desc,
+        url: url(lang, "formazioni/" + l.slug), it: url("it", "formazioni/" + l.slug), en: url("en", "formazioni/" + l.slug),
+        page: { slug: "formazioni/" + l.slug, lang: lang }
+      }) + body + foot());
+    });
+  });
+}
+
 /* sitemap e robots */
 var today = new Date().toISOString().slice(0, 10);
 function entry(slug) {
@@ -183,7 +226,8 @@ function entry(slug) {
 }
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-  [entry("")].concat(players.map(function (p) { return entry(p.slug); })).join("\n") + '\n</urlset>\n');
+  [entry("")].concat(players.map(function (p) { return entry(p.slug); }))
+    .concat(lineups.length ? [entry("formazioni")].concat(lineups.map(function (l) { return entry("formazioni/" + l.slug); })) : []).join("\n") + '\n</urlset>\n');
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n");
 
-console.log("pagine generate: " + (2 + players.length * 2) + ", giocatori: " + players.length);
+console.log("pagine generate: " + (2 + players.length * 2 + (lineups.length ? 2 + lineups.length * 2 : 0)) + ", giocatori: " + players.length + ", formazioni: " + lineups.length);

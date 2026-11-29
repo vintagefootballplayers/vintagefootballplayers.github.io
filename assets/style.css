@@ -266,3 +266,51 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 .static h2 { font-family: Anton, sans-serif; font-size: 28px; margin: 28px 0 8px; }
 .static p, .static li { max-width: 70ch; line-height: 1.5; }
 @keyframes static-show { to { opacity: 1; } }
+
+/* ---------- formazioni ---------- */
+.lu-hero { background: var(--c); color: var(--k); padding-block: clamp(28px, 5vw, 64px) clamp(28px, 4vw, 48px); }
+.lu-hero .back { font: 600 13px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; display: inline-block; margin-bottom: 22px; opacity: .85; color: inherit; }
+.lu-hero .back:hover { opacity: 1; text-decoration: underline; }
+.lu-hero h1 { font-size: clamp(48px, 8vw, 120px); max-width: 16ch; }
+.lu-hero p { max-width: 62ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; margin: 18px 0 0; }
+.lu-mod { display: table; background: var(--k); color: var(--c); font-size: 15px; padding: 4px 10px; margin-bottom: 14px; letter-spacing: .08em; }
+.mono { font-family: var(--mono); }
+
+.lu-grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+@media (max-width: 860px) { .lu-grid { grid-template-columns: 1fr; } }
+
+.pitch {
+  position: relative; aspect-ratio: 68 / 92; width: 100%;
+  background: var(--c); color: var(--k);
+  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 10%, transparent 10% 20%);
+  border: 3px solid color-mix(in srgb, var(--k) 55%, transparent);
+  display: flex; flex-direction: column; justify-content: space-around; padding: 4% 2%; overflow: hidden;
+}
+.pitch i { position: absolute; border: 2px solid color-mix(in srgb, var(--k) 35%, transparent); pointer-events: none; }
+.pitch .pl-half { left: 0; right: 0; top: 50%; border-width: 2px 0 0; }
+.pitch .pl-circle { width: 26%; aspect-ratio: 1; left: 37%; top: 50%; transform: translateY(-50%); border-radius: 50%; }
+.pitch .pl-box { left: 22%; right: 22%; height: 14%; }
+.pitch .pl-box.pl-t { top: -2px; border-top: 0; }
+.pitch .pl-box.pl-b { bottom: -2px; border-bottom: 0; }
+.pl-row { position: relative; display: flex; justify-content: space-evenly; align-items: flex-start; }
+.tok { display: flex; flex-direction: column; align-items: center; width: 22%; text-align: center; }
+.tok b { width: clamp(30px, 8vw, 44px); aspect-ratio: 1; border-radius: 50%; background: var(--k); color: var(--c); display: grid; place-items: center; font: 500 clamp(13px, 2.6vw, 17px)/1 var(--mono); }
+.tok span { margin-top: 6px; font: 600 clamp(12px, 2.4vw, 15px)/1.15 var(--body); overflow-wrap: anywhere; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.pitch.mini { border-width: 2px; padding: 5% 2%; }
+.pitch.mini .tok b { width: 14px; font-size: 0; }
+
+.lu-list { list-style: none; margin: 0; padding: 0; }
+.lu-list li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.lu-list li b { font-size: 15px; color: var(--muted); padding-top: 3px; }
+.lu-list strong { font-size: 19px; }
+.lu-list a { color: inherit; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.lu-list p { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.lu-grid h3 { font-size: 30px; margin: 28px 0 6px; }
+.lu-grid h3 + p { margin: 0; }
+
+.lu-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+.lu-card { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; background: var(--surface); box-shadow: var(--shadow); padding: 12px; text-decoration: none; color: var(--ink); border-left: 8px solid var(--c); }
+.lu-card h3 { font-size: 30px; margin-top: 4px; }
+.lu-card .mono { font-size: 13px; color: var(--muted); }
+.lu-card:hover h3 { color: var(--c); }
+.lu-home .more { font: 600 14px/1 var(--body); color: var(--ink); }

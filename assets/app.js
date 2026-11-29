@@ -24,7 +24,10 @@
       aboutA: "vintagefootballplayers raccoglie calciatori che hanno avuto carriere importanti, tecnica fuori dal comune o storie particolari, e che oggi sono poco conosciuti fuori dai loro paesi.",
       aboutB: "Ogni scheda indica le fonti. Le statistiche dei club, dove non diversamente indicato, sono quelle di campionato. Le foto vengono da Wikimedia Commons con autore e licenza; i video sono incorporati da YouTube.",
       footA: "Dati: Wikipedia, thesoccerworldcups.com e fonti citate in ogni scheda. Foto: Wikimedia Commons.",
-      notFound: "Giocatore non trovato."
+      notFound: "Giocatore non trovato.",
+      lineups: "Formazioni", allLineups: "Tutte le formazioni",
+      lineupsLede: "Formazioni a tema scelte da me: undici giocatori, un modulo e il perché di ogni scelta.",
+      xi: "Gli undici", bench: "Panchina", coach: "Allenatore", seeProfile: "Scheda"
     },
     en: {
       players: "Players", about: "About", home: "All players",
@@ -45,7 +48,10 @@
       aboutA: "vintagefootballplayers collects footballers who had big careers, unusual technique or remarkable stories, and who are little known today outside their own countries.",
       aboutB: "Every profile lists its sources. Club figures are league games unless stated otherwise. Photos come from Wikimedia Commons with author and licence; videos are embedded from YouTube.",
       footA: "Data: Wikipedia, thesoccerworldcups.com and the sources listed on each profile. Photos: Wikimedia Commons.",
-      notFound: "Player not found."
+      notFound: "Player not found.",
+      lineups: "Line-ups", allLineups: "All line-ups",
+      lineupsLede: "Themed line-ups I picked myself: eleven players, a formation and the reason for each choice.",
+      xi: "The eleven", bench: "Bench", coach: "Coach", seeProfile: "Profile"
     }
   };
 
@@ -77,6 +83,9 @@
   var HASH = window.VFP_HASH_LINKS === true;
   function pHref(slug) { return HASH ? "#" + slug : (lang === "en" ? "en/" : "") + slug + "/"; }
   function hHref(h) { return HASH ? "#" + h : (lang === "en" ? "en/" : "./") + "#" + h; }
+  function lHref(slug) { return HASH ? "#formazioni" + (slug ? "/" + slug : "") : (lang === "en" ? "en/" : "") + "formazioni/" + (slug ? slug + "/" : ""); }
+  function lineups() { return VFP.lineups || []; }
+  function lineupBySlug(s) { return lineups().filter(function (l) { return l.slug === s; })[0]; }
   function cvars(p) { return "--c:" + p.color + ";--k:" + p.ink; }
   function initials(p) { return (p.first[0] + p.last.replace(/^O'/, "")[0]).toUpperCase(); }
 
@@ -86,6 +95,7 @@
       '<a class="logo" href="' + hHref("home") + '"><b>VFP</b><span class="long">Vintage Football Players</span></a>' +
       '<nav class="nav" aria-label="Menu">' +
       '<a href="' + hHref("home") + '" class="hide-s">' + t("players") + '</a>' +
+      (lineups().length ? '<a href="' + lHref() + '">' + t("lineups") + '</a>' : "") +
       '<a href="' + hHref("progetto") + '" class="hide-s">' + t("about") + '</a>' +
       '<span class="lang" role="group" aria-label="Lingua / Language">' +
       '<button type="button" data-lang="it" aria-pressed="' + (lang === "it") + '">IT</button>' +
@@ -132,6 +142,7 @@
       '<button class="btn-sq" type="button" data-reel="1" aria-label="' + t("next") + '">&rarr;</button></div></div>' +
       '<div class="reel-track" id="reel">' + cards + (loop ? cards.replace(/<a class="card"/g, '<a class="card" aria-hidden="true" tabindex="-1"') : "") + '</div></section>' +
       '<section class="list"><div class="wrap"><h2>' + t("index") + '</h2>' + rows + '</div></section>' +
+      (lineups().length ? '<section class="sec lu-home"><div class="wrap"><div class="sec-head"><h2>' + t("lineups") + '</h2><a class="more" href="' + lHref() + '">' + t("allLineups") + ' &rarr;</a></div>' + lineupCards() + '</div></section>' : "") +
       '<section class="about" id="progetto"><div class="wrap"><h2>' + t("aboutTitle") + '</h2><div><p>' + t("aboutA") + '</p><p>' + t("aboutB") + '</p></div></div></section>'
     );
     startReel(loop);
@@ -247,6 +258,66 @@
     document.title = p.first + " " + p.last + (lang === "it" ? ": storia, statistiche e foto" : ": story, stats and photos") + " · Vintage Football Players";
   }
 
+  /* ---------- formazioni ---------- */
+  function lineRows(l) {
+    var sizes = [1].concat(String(l.formation).split("-").map(Number)), rows = [], i = 0;
+    sizes.forEach(function (n) { rows.push(l.xi.slice(i, i + n).map(function (x, k) { return { x: x, n: i + k + 1 }; })); i += n; });
+    return rows;
+  }
+  function shortName(x) { return x.short || x.name.split(" ").slice(-1)[0]; }
+  function pitch(l, mini) {
+    return '<div class="pitch' + (mini ? " mini" : "") + '" style="' + cvars(l) + '" role="img" aria-label="' + esc(l.formation + ": " + l.xi.map(function (x) { return x.name; }).join(", ")) + '">' +
+      '<i class="pl-half"></i><i class="pl-circle"></i><i class="pl-box pl-t"></i><i class="pl-box pl-b"></i>' +
+      lineRows(l).reverse().map(function (row) {
+        return '<div class="pl-row">' + row.slice().reverse().map(function (o) {
+          return '<span class="tok"><b>' + o.n + '</b>' + (mini ? "" : '<span>' + esc(shortName(o.x)) + '</span>') + '</span>';
+        }).join("") + '</div>';
+      }).join("") + '</div>';
+  }
+  function lineupCards() {
+    return '<div class="lu-cards">' + lineups().map(function (l) {
+      return '<a class="lu-card" style="' + cvars(l) + '" href="' + lHref(l.slug) + '">' + pitch(l, true) +
+        '<div><span class="mono">' + esc(l.formation) + '</span><h3>' + esc(L(l.title)) + '</h3></div></a>';
+    }).join("") + '</div>';
+  }
+  function renderLineups() {
+    app.innerHTML = shell(
+      '<section class="hero"><div class="wrap"><div class="row"><h1>' + t("lineups") + '</h1></div><p class="lede">' + t("lineupsLede") + '</p></div></section>' +
+      '<section class="sec" style="padding-top:20px"><div class="wrap">' + lineupCards() + '</div></section>'
+    );
+    document.title = t("lineups") + " · Vintage Football Players";
+  }
+  function renderLineup(l) {
+    var ls = lineups(), idx = ls.indexOf(l);
+    var list = l.xi.map(function (x, i) {
+      var pl = x.player && VFP.players[x.player];
+      return '<li><b class="mono">' + (i + 1) + '</b><div><strong>' + (pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name)) + '</strong>' +
+        (x.note ? '<p>' + esc(L(x.note)) + '</p>' : "") + '</div></li>';
+    }).join("");
+    var extra = (l.bench && l.bench.length ? '<h3>' + t("bench") + '</h3><p>' + l.bench.map(function (x) {
+      var pl = x.player && VFP.players[x.player];
+      return pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name);
+    }).join(", ") + '</p>' : "") +
+      (l.coach ? '<h3>' + t("coach") + '</h3><p>' + esc(l.coach.name) + '</p>' : "");
+    var pager = ls.length > 1 ? (function () {
+      var prev = ls[(idx - 1 + ls.length) % ls.length], next = ls[(idx + 1) % ls.length];
+      return '<nav class="pager" aria-label="' + t("lineups") + '">' +
+        '<a class="prev" style="' + cvars(prev) + '" href="' + lHref(prev.slug) + '"><span>&larr; ' + t("prev") + '</span><strong>' + esc(L(prev.title)) + '</strong></a>' +
+        '<a class="next" style="' + cvars(next) + '" href="' + lHref(next.slug) + '"><span>' + t("next") + ' &rarr;</span><strong>' + esc(L(next.title)) + '</strong></a></nav>';
+    })() : "";
+    app.innerHTML = shell(
+      '<section class="lu-hero" style="' + cvars(l) + '"><div class="wrap">' +
+      '<a class="back" href="' + lHref() + '">&larr; ' + t("allLineups") + '</a>' +
+      '<span class="mono lu-mod">' + esc(l.formation) + '</span><h1>' + esc(L(l.title)) + '</h1>' +
+      (l.intro ? L(l.intro).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join("") : "") +
+      '</div></section>' +
+      '<section class="sec"><div class="wrap lu-grid">' + pitch(l) +
+      '<div><div class="sec-head"><h2>' + t("xi") + '</h2></div><ol class="lu-list">' + list + '</ol>' + extra + '</div></div></section>' +
+      pager
+    );
+    document.title = L(l.title) + " · " + t("lineups") + " · Vintage Football Players";
+  }
+
   function drawBars(p, metric) {
     var box = document.getElementById("bars");
     if (!box) return;
@@ -270,7 +341,7 @@
     var b = e.target.closest("[data-lang]");
     if (b) {
       lang = b.getAttribute("data-lang"); try { localStorage.setItem("vfp-lang", lang); } catch (x) {}
-      if (!HASH) { var cs = currentSlug(); location.assign(new URL(VFP.players[cs] ? pHref(cs) : hHref(cs || "home"), document.baseURI).href); return; }
+      if (!HASH) { var cs = currentSlug(); location.assign(new URL(VFP.players[cs] ? pHref(cs) : /^formazioni/.test(cs) ? lHref(cs.slice(11)) : hHref(cs || "home"), document.baseURI).href); return; }
       document.documentElement.lang = lang; route(true); return;
     }
     var m = e.target.closest("[data-metric]");
@@ -307,6 +378,8 @@
     var s = currentSlug();
     document.documentElement.lang = lang;
     if (VFP.players[s]) { renderPlayer(VFP.players[s]); if (!keepScroll) window.scrollTo(0, 0); return; }
+    if (s === "formazioni") { renderLineups(); if (!keepScroll) window.scrollTo(0, 0); return; }
+    if (/^formazioni\//.test(s) && lineupBySlug(s.slice(11))) { renderLineup(lineupBySlug(s.slice(11))); if (!keepScroll) window.scrollTo(0, 0); return; }
     document.title = "Vintage Football Players: " + (lang === "it" ? "calciatori del passato da non dimenticare" : "footballers of the past worth remembering");
     var catId = /^cat\//.test(s) ? s.slice(4) : null;
     var y = window.scrollY;
@@ -331,6 +404,7 @@
   if (!HASH && !PAGE) {
     var h0 = currentSlug();
     if (VFP.roster.indexOf(h0) >= 0) { location.replace(new URL(pHref(h0), document.baseURI).href); return; }
+    if (/^formazioni/.test(h0) && (h0 === "formazioni" || lineupBySlug(h0.slice(11)))) { location.replace(new URL(lHref(h0.slice(11)), document.baseURI).href); return; }
     if (lang === "en") { location.replace(new URL("en/" + location.hash, document.baseURI).href); return; }
   }
   loadAll().then(function () { route(false); });
