@@ -295,7 +295,7 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 .pl-row { position: relative; display: flex; justify-content: space-evenly; align-items: flex-start; }
 .tok { display: flex; flex-direction: column; align-items: center; width: 22%; text-align: center; }
 .tok b { width: clamp(30px, 8vw, 44px); aspect-ratio: 1; border-radius: 50%; background: var(--k); color: var(--c); display: grid; place-items: center; font: 500 clamp(13px, 2.6vw, 17px)/1 var(--mono); }
-.tok span { margin-top: 6px; font: 600 clamp(12px, 2.4vw, 15px)/1.15 var(--body); overflow-wrap: anywhere; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.tok span { margin-top: 6px; font: 600 clamp(12px, 2.4vw, 15px)/1.15 var(--body); overflow-wrap: anywhere; }
 .pitch.mini { border-width: 2px; padding: 5% 2%; }
 .pitch.mini .tok b { width: 14px; font-size: 0; }
 
@@ -314,3 +314,4 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 .lu-card .mono { font-size: 13px; color: var(--muted); }
 .lu-card:hover h3 { color: var(--c); }
 .lu-home .more { font: 600 14px/1 var(--body); color: var(--ink); }
+.sec:has(> .lu-grid) { padding-bottom: clamp(48px, 6vw, 80px); }

@@ -17,4 +17,25 @@
   }
 */
 window.VFP = window.VFP || { players: {}, add: function (p) { this.players[p.slug] = p; } };
-VFP.lineups = [];
+VFP.lineups = [
+  {
+    slug: "argentina",
+    title: { it: "La migliore Argentina di tutti i tempi", en: "Argentina's all-time best XI" },
+    formation: "4-2-3-1",
+    color: "#75aadb", ink: "#0b1f3a",
+    xi: [
+      { name: "Ubaldo Fillol" },
+      { name: "Javier Zanetti" },
+      { name: "Daniel Passarella" },
+      { name: "Alberto Tarantini" },
+      { name: "Juan Pablo Sorín" },
+      { name: "Alfredo Di Stéfano", short: "Di Stéfano" },
+      { name: "Juan Sebastián Verón" },
+      { name: "Lionel Messi" },
+      { name: "Diego Armando Maradona" },
+      { name: "Omar Sívori" },
+      { name: "Gabriel Batistuta" }
+    ],
+    coach: { name: "Carlos Bilardo" }
+  }
+];
