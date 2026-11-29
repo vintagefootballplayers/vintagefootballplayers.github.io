@@ -275,7 +275,7 @@
       '<i class="pl-half"></i><i class="pl-circle"></i><i class="pl-box pl-t"></i><i class="pl-box pl-b"></i>' +
       lineRows(l).reverse().map(function (row) {
         return '<div class="pl-row">' + row.slice().reverse().map(function (o) {
-          return '<span class="tok"><b>' + o.n + '</b>' + (mini ? "" : '<span>' + esc(shortName(o.x)) + '</span>') + '</span>';
+          return '<span class="tok"><b>' + o.n + '</b>' + (mini ? "" : '<span>' + esc(shortName(o.x)) + '</span>' + (o.x.nat ? '<small class="mono">' + esc(o.x.nat) + '</small>' : "")) + '</span>';
         }).join("") + '</div>';
       }).join("") + '</div>';
   }
@@ -294,16 +294,17 @@
   }
   function renderLineup(l) {
     var ls = lineups(), idx = ls.indexOf(l), nums = shirtNumbers(l);
-    var list = l.xi.map(function (x, i) {
+    var order = l.xi.map(function (x, i) { return i; }).sort(function (a, b) { return nums[a] - nums[b]; });
+    var list = order.map(function (i) { var x = l.xi[i];
       var pl = x.player && VFP.players[x.player];
-      return '<li><b class="mono">' + nums[i] + '</b><div><strong>' + (pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name)) + '</strong>' +
+      return '<li><b class="mono">' + nums[i] + '</b><div><strong>' + (pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name)) + '</strong>' + (x.nat ? ' <span class="nat mono">' + esc(x.nat) + '</span>' : "") +
         (x.note ? '<p>' + esc(L(x.note)) + '</p>' : "") + '</div></li>';
     }).join("");
     var extra = (l.bench && l.bench.length ? '<h3>' + t("bench") + '</h3><p>' + l.bench.map(function (x) {
       var pl = x.player && VFP.players[x.player];
       return pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name);
     }).join(", ") + '</p>' : "") +
-      (l.coach ? '<h3>' + t("coach") + '</h3><p>' + esc(l.coach.name) + '</p>' : "");
+      (l.coach ? '<h3>' + t("coach") + '</h3><p>' + esc(l.coach.name) + (l.coach.nat ? ' <span class="nat mono">' + esc(l.coach.nat) + '</span>' : "") + '</p>' : "");
     var pager = ls.length > 1 ? (function () {
       var prev = ls[(idx - 1 + ls.length) % ls.length], next = ls[(idx + 1) % ls.length];
       return '<nav class="pager" aria-label="' + t("lineups") + '">' +

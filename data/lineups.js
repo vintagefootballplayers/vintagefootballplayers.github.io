@@ -11,6 +11,7 @@
           all'attacco; in ogni reparto da destra a sinistra.
       { name: "Dragan Džajić", short: "Džajić", player: "dzajic",   player = slug se ha una scheda sul sito
         number: 10,                                                 numero di maglia, facoltativo
+        nat: "SRB",                                                 sigla FIFA della nazionale, facoltativa
         note: { it: "...", en: "..." } }                            facoltativa
     ],
     bench: [ { name: "...", player: "..." } ],   facoltativa
@@ -57,5 +58,25 @@ VFP.lineups = [
       { name: "Toni Polster", number: 9 },
       { name: "Hans Krankl", player: "krankl", number: 11 }
     ]
+  },
+  {
+    slug: "concacaf",
+    title: { it: "La nazionale CONCACAF di tutti i tempi", en: "CONCACAF's all-time XI" },
+    formation: "4-4-2",
+    color: "#006847", ink: "#ffffff",
+    xi: [
+      { name: "Keylor Navas", nat: "CRC", number: 1 },
+      { name: "Steve Cherundolo", nat: "USA", number: 2 },
+      { name: "Rafael Márquez", nat: "MEX", number: 4 },
+      { name: "Alexi Lalas", nat: "USA", number: 5 },
+      { name: "Alphonso Davies", nat: "CAN", number: 3 },
+      { name: "Christian Pulisic", nat: "USA", number: 8 },
+      { name: "Claudio Reyna", nat: "USA", number: 7 },
+      { name: "Andrés Guardado", nat: "MEX", number: 6 },
+      { name: "Jorge \"Mágico\" González", short: "Mágico", player: "gonzalez", nat: "SLV", number: 10 },
+      { name: "Hugo Sánchez", nat: "MEX", number: 9 },
+      { name: "Dwight Yorke", nat: "TRI", number: 11 }
+    ],
+    coach: { name: "Bruce Arena", nat: "USA" }
   }
 ];
