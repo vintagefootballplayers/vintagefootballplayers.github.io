@@ -74,11 +74,11 @@ VFP.add({
     { id: "-XFH9g1it30", title: "Fabián O'Neill \"El Mago\": Goals and Skills" },
     { id: "Y04W7rQbO6g", title: "Fabián O'Neill: The Magician who enchanted the Sant'Elia" }
   ],
-  photos: [],
-  photosNote: {
-    it: "Su Wikimedia Commons non c'è ancora una foto libera di O'Neill. La aggiungeremo appena ne troviamo una con licenza aperta.",
-    en: "Wikimedia Commons has no freely licensed photo of O'Neill yet. We will add one as soon as we find it."
-  },
+  photos: [
+    { file: "assets/img/oneill-cagliari.jpg",
+      caption: { it: "O'Neill con la maglia del Cagliari.", en: "O'Neill in the Cagliari shirt." },
+      author: "Fonte da verificare", license: "source to be confirmed" }
+  ],
   sources: [
     { label: "Wikipedia (EN): Fabián O'Neill", url: "https://en.wikipedia.org/wiki/Fabi%C3%A1n_O%27Neill" },
     { label: "BBC Sport, 2002: O'Neill ruled out", url: "http://news.bbc.co.uk/sport3/worldcup2002/hi/team_pages/uruguay/newsid_2024000/2024734.stm" },
