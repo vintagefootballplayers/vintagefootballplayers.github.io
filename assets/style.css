@@ -149,9 +149,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .p-hero dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
 .p-hero dd { margin: 2px 0 0; font-weight: 600; }
 .p-photo { position: relative; align-self: stretch; min-height: 320px; }
-.p-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(.85) contrast(1.08); }
+.p-photo img { z-index: 1; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(.85) contrast(1.08); }
 .p-photo .ph-empty { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: clamp(120px, 20vw, 260px); line-height: 1; opacity: .18; }
-.p-photo figcaption { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--bg); font-size: 11px; padding: 4px 8px; font-family: var(--mono); max-width: 100%; }
+.p-photo figcaption { z-index: 2; position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--bg); font-size: 11px; padding: 4px 8px; font-family: var(--mono); max-width: 100%; }
 
 .stats { background: var(--ink); color: var(--bg); }
 .stats .wrap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
