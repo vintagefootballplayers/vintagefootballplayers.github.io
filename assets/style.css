@@ -247,3 +247,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 footer.foot { padding-block: 34px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .loading { padding: 80px 0; font-family: var(--mono); }
+
+/* categorie */
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.cats a { font: 600 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 10px 12px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; }
+.cats a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+.cats a:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.cats a[aria-current="true"]:hover { background: var(--ink); }
+.cat-desc { margin: 0 auto 14px; color: var(--muted); font-size: 16px; }
+.p-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.p-cats a { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border: 1px solid currentColor; color: inherit; text-decoration: none; }
+.p-cats a:hover { background: var(--k); color: var(--c); }

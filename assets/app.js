@@ -9,7 +9,7 @@
       players: "Giocatori", about: "Il progetto", home: "Tutti i giocatori",
       heroA: "Calciatori", heroB: "da non", heroC: "dimenticare",
       lede: "Giocatori del passato che oggi pochi ricordano, con le loro squadre, i numeri, le storie e le curiosità. Dati presi da fonti verificabili, foto con licenza libera.",
-      reelHint: "Trascina o usa le frecce", pause: "Pausa", playR: "Avvia",
+      reelHint: "Trascina o usa le frecce", all: "Tutti", cats: "Storie", pause: "Pausa", playR: "Avvia",
       index: "Indice", born: "Nato", died: "Morto", position: "Ruolo", country: "Nazionale", career: "Carriera",
       sApps: "Presenze club", sGoals: "Gol club", sCaps: "Presenze nazionale", sIntGoals: "Gol nazionale", sWc: "Presenze Mondiali", sWcGoals: "Gol Mondiali",
       clubs: "Squadre", apps: "Presenze", goals: "Gol", ratio: "Gol a partita", loan: "prestito",
@@ -30,7 +30,7 @@
       players: "Players", about: "About", home: "All players",
       heroA: "Footballers", heroB: "worth", heroC: "remembering",
       lede: "Players from the past that few people remember today: their clubs, numbers, stories and odd facts. Data from verifiable sources, photos under free licences.",
-      reelHint: "Drag or use the arrows", pause: "Pause", playR: "Play",
+      reelHint: "Drag or use the arrows", all: "All", cats: "Stories", pause: "Pause", playR: "Play",
       index: "Index", born: "Born", died: "Died", position: "Position", country: "National team", career: "Career",
       sApps: "Club apps", sGoals: "Club goals", sCaps: "Caps", sIntGoals: "Intl goals", sWc: "World Cup apps", sWcGoals: "World Cup goals",
       clubs: "Clubs", apps: "Apps", goals: "Goals", ratio: "Goals per game", loan: "loan",
@@ -66,6 +66,9 @@
   function img(file, w) { if (isLocal(file)) return file; return "https://commons.wikimedia.org/wiki/Special:FilePath/" + file + "?width=" + (w || 900); }
   function commons(file) { return "https://commons.wikimedia.org/wiki/File:" + file; }
   function players() { return VFP.roster.map(function (s) { return VFP.players[s]; }).filter(Boolean); }
+  function cats() { return VFP.categories || []; }
+  function catById(id) { return cats().filter(function (c) { return c.id === id; })[0]; }
+  function tagsOf(p) { return (VFP.tags && VFP.tags[p.slug]) || []; }
   function cvars(p) { return "--c:" + p.color + ";--k:" + p.ink; }
   function initials(p) { return (p.first[0] + p.last.replace(/^O'/, "")[0]).toUpperCase(); }
 
@@ -96,8 +99,14 @@
       '<div class="chips"><span class="chip">' + esc(L(p.country)) + '</span><span class="chip">' + esc(L(p.position)) + '</span></div></div></a>';
   }
 
-  function renderHome() {
-    var ps = players();
+  function renderHome(catId) {
+    var cat = catById(catId);
+    var ps = players().filter(function (p) { return !cat || tagsOf(p).indexOf(cat.id) >= 0; });
+    var loop = !cat;
+    var filters = cats().length ? '<div class="wrap cats" role="group" aria-label="' + t("cats") + '">' +
+      '<a href="#home" aria-current="' + (!cat) + '">' + t("all") + '</a>' +
+      cats().map(function (c) { return '<a href="#cat/' + c.id + '" aria-current="' + (cat === c) + '">' + esc(L(c.name)) + '</a>'; }).join("") +
+      '</div>' + (cat ? '<p class="wrap cat-desc">' + esc(L(cat.desc)) + '</p>' : "") : "";
     var cards = ps.map(function (p, i) { return cardHTML(p, i, ps.length); }).join("");
     var rows = ps.map(function (p) {
       return '<a class="rowlink" style="' + cvars(p) + '" href="#' + p.slug + '"><i class="sw"></i>' +
@@ -107,32 +116,32 @@
     app.innerHTML = shell(
       '<section class="hero"><div class="wrap"><div class="row"><h1>' + t("heroA") + '<br><em>' + t("heroB") + '</em> ' + t("heroC") + '</h1></div>' +
       '<p class="lede">' + t("lede") + '</p></div></section>' +
-      '<section class="reel" aria-label="' + t("players") + '">' +
+      '<section class="reel" id="reel-sec" aria-label="' + t("players") + '">' + filters +
       '<div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">' +
       '<span class="eyebrow">' + t("reelHint") + '</span>' +
       '<div class="reel-ctrl"><button class="btn-sq" type="button" data-reel="-1" aria-label="' + t("prev") + '">&larr;</button>' +
       '<button class="btn-sq" type="button" data-reel="pause" aria-pressed="false" aria-label="' + t("pause") + '">II</button>' +
       '<button class="btn-sq" type="button" data-reel="1" aria-label="' + t("next") + '">&rarr;</button></div></div>' +
-      '<div class="reel-track" id="reel">' + cards + cards.replace(/<a class="card"/g, '<a class="card" aria-hidden="true" tabindex="-1"') + '</div></section>' +
+      '<div class="reel-track" id="reel">' + cards + (loop ? cards.replace(/<a class="card"/g, '<a class="card" aria-hidden="true" tabindex="-1"') : "") + '</div></section>' +
       '<section class="list"><div class="wrap"><h2>' + t("index") + '</h2>' + rows + '</div></section>' +
       '<section class="about" id="progetto"><div class="wrap"><h2>' + t("aboutTitle") + '</h2><div><p>' + t("aboutA") + '</p><p>' + t("aboutB") + '</p></div></div></section>'
     );
-    startReel();
+    startReel(loop);
   }
 
-  function startReel() {
+  function startReel(loop) {
     var el = document.getElementById("reel");
     if (!el) return;
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var paused = reduce, hold = 0, speed = 0.6, pos = 0;
+    var paused = reduce || !loop, hold = 0, speed = 0.6, pos = 0;
     var pauseBtn = document.querySelector('[data-reel="pause"]');
     function setPaused(v) { paused = v; if (pauseBtn) { pauseBtn.setAttribute("aria-pressed", String(v)); pauseBtn.textContent = v ? "▶" : "II"; pauseBtn.setAttribute("aria-label", v ? t("playR") : t("pause")); } }
     setPaused(paused);
     function half() { return el.scrollWidth / 2; }
-    function wrapPos() { var h = half(); if (el.scrollLeft >= h) el.scrollLeft -= h; else if (el.scrollLeft <= 0) el.scrollLeft += h; }
+    function wrapPos() { if (!loop) return; var h = half(); if (el.scrollLeft >= h) el.scrollLeft -= h; else if (el.scrollLeft <= 0) el.scrollLeft += h; }
     function tick() {
       if (!document.body.contains(el)) return;
-      if (!paused && Date.now() > hold) { pos = (pos || el.scrollLeft) + speed; el.scrollLeft = pos; if (el.scrollLeft >= half()) { pos -= half(); el.scrollLeft = pos; } }
+      if (loop && !paused && Date.now() > hold) { pos = (pos || el.scrollLeft) + speed; el.scrollLeft = pos; if (el.scrollLeft >= half()) { pos -= half(); el.scrollLeft = pos; } }
       else pos = el.scrollLeft;
       reelTimer = requestAnimationFrame(tick);
     }
@@ -200,7 +209,9 @@
       '<a class="back" href="#home">&larr; ' + t("home") + '</a>' +
       '<div class="first">' + esc(p.first) + '</div><h1' + (/[^\x00-\x7F]/.test(p.last) ? ' class="acc"' : '') + ' style="--len:' + p.last.length + '">' + esc(p.last) + '</h1>' +
       '<span class="nick">' + esc(L(p.nickname)) + '</span>' +
-      '<p class="tag">' + esc(L(p.tagline)) + '</p><dl>' + meta + '</dl></div>' +
+      '<p class="tag">' + esc(L(p.tagline)) + '</p>' +
+      (tagsOf(p).length ? '<div class="p-cats">' + tagsOf(p).map(function (id) { var c = catById(id); return c ? '<a href="#cat/' + c.id + '">' + esc(L(c.name)) + '</a>' : ""; }).join("") + '</div>' : "") +
+      '<dl>' + meta + '</dl></div>' +
       '<figure class="p-photo" style="margin:0">' + (ph ? '<img src="' + img(ph.file, 1000) + '" alt="' + esc(p.first + " " + p.last) + '" onerror="this.parentNode.querySelector(\'figcaption\').remove();this.remove()"><figcaption>' + esc(ph.author) + ' · ' + esc(ph.license) + '</figcaption>' : "") +
       '<div class="ph-empty" aria-hidden="true">' + initials(p) + '</div></figure>' +
       '</div></section>' +
@@ -278,13 +289,18 @@
     if (e.target.closest("[data-close]") || e.target.id === "lightbox") { var dl = document.getElementById("lightbox"); if (dl && dl.close) dl.close(); }
   });
 
+  var lastWasFilter = false;
   function currentSlug() { return decodeURIComponent((location.hash || "").replace(/^#/, "")); }
   function route(keepScroll) {
     var s = currentSlug();
     document.documentElement.lang = lang;
     if (VFP.players[s]) { renderPlayer(VFP.players[s]); if (!keepScroll) window.scrollTo(0, 0); return; }
     document.title = "Vintage Football Players";
-    renderHome();
+    var catId = /^cat\//.test(s) ? s.slice(4) : null;
+    var y = window.scrollY;
+    renderHome(catId);
+    if (catId || lastWasFilter) { window.scrollTo(0, y); lastWasFilter = !!catId; if (catId && !keepScroll) { var r = document.getElementById("reel-sec"); if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView(); } return; }
+    lastWasFilter = false;
     if (s === "progetto") { var a = document.getElementById("progetto"); if (a) a.scrollIntoView(); }
     else if (!keepScroll) window.scrollTo(0, 0);
   }
