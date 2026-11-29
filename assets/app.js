@@ -13,7 +13,7 @@
       index: "Indice", born: "Nato", died: "Morto", position: "Ruolo", country: "Nazionale", career: "Carriera",
       sApps: "Presenze club", sGoals: "Gol club", sCaps: "Presenze nazionale", sIntGoals: "Gol nazionale", sWc: "Presenze Mondiali", sWcGoals: "Gol Mondiali",
       clubs: "Squadre", apps: "Presenze", goals: "Gol", ratio: "Gol a partita", loan: "prestito",
-      clubDetail: function (c) { return c.team + " (" + c.years + "): " + c.apps + " presenze, " + c.goals + " gol" + (c.apps ? ", " + (c.goals / c.apps).toFixed(2) + " a partita" : "") + "."; },
+      clubDetail: function (c) { if (c.apps == null) return c.team + " (" + c.years + "): presenze e gol non disponibili nelle fonti."; return c.team + " (" + c.years + "): " + c.apps + " presenze, " + c.goals + " gol" + (c.apps ? ", " + (c.goals / c.apps).toFixed(2) + " a partita" : "") + "."; },
       wc: "Mondiali", wcApps: "presenze", wcGoals: "gol", wcNone: "Nessuna presenza ai Mondiali.",
       story: "Storia", trivia: "Curiosità", honours: "Palmarès", videos: "Video", photos: "Foto", sources: "Fonti",
       watch: "Apri su YouTube", play: "Guarda il video",
@@ -34,7 +34,7 @@
       index: "Index", born: "Born", died: "Died", position: "Position", country: "National team", career: "Career",
       sApps: "Club apps", sGoals: "Club goals", sCaps: "Caps", sIntGoals: "Intl goals", sWc: "World Cup apps", sWcGoals: "World Cup goals",
       clubs: "Clubs", apps: "Apps", goals: "Goals", ratio: "Goals per game", loan: "loan",
-      clubDetail: function (c) { return c.team + " (" + c.years + "): " + c.apps + " apps, " + c.goals + " goals" + (c.apps ? ", " + (c.goals / c.apps).toFixed(2) + " per game" : "") + "."; },
+      clubDetail: function (c) { if (c.apps == null) return c.team + " (" + c.years + "): appearances and goals not available in the sources."; return c.team + " (" + c.years + "): " + c.apps + " apps, " + c.goals + " goals" + (c.apps ? ", " + (c.goals / c.apps).toFixed(2) + " per game" : "") + "."; },
       wc: "World Cups", wcApps: "apps", wcGoals: "goals", wcNone: "No World Cup appearances.",
       story: "Story", trivia: "Did you know", honours: "Honours", videos: "Videos", photos: "Photos", sources: "Sources",
       watch: "Open on YouTube", play: "Play video",
@@ -229,14 +229,14 @@
   function drawBars(p, metric) {
     var box = document.getElementById("bars");
     if (!box) return;
-    var val = function (c) { return metric === "ratio" ? (c.apps ? c.goals / c.apps : 0) : c[metric]; };
+    var val = function (c) { return metric === "ratio" ? (c.apps ? c.goals / c.apps : 0) : (c[metric] || 0); };
     var max = Math.max.apply(null, p.clubs.map(val)) || 1;
     box.innerHTML = p.clubs.map(function (c, i) {
       var v = val(c);
       return '<button type="button" class="bar' + (c.loan ? " loan" : "") + '" data-club="' + i + '" aria-pressed="false">' +
         '<span class="team">' + esc(c.team) + '<small>' + esc(c.years) + (c.loan ? " · " + t("loan") : "") + '</small></span>' +
         '<span class="track"><span class="fill" data-w="' + (v / max * 100).toFixed(1) + '"></span></span>' +
-        '<span class="val">' + (metric === "ratio" ? v.toFixed(2) : v) + '</span></button>';
+        '<span class="val">' + (c.apps == null ? "n.d." : metric === "ratio" ? v.toFixed(2) : v) + '</span></button>';
     }).join("");
     requestAnimationFrame(function () { box.querySelectorAll(".fill").forEach(function (f) { f.style.width = f.getAttribute("data-w") + "%"; }); });
     var top = p.clubs.reduce(function (a, c) { return val(c) > val(a) ? c : a; }, p.clubs[0]);

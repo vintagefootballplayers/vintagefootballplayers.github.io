@@ -214,7 +214,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .vid .play {
   position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; color: var(--k);
 }
-.vid .play span { width: 84px; height: 84px; display: grid; place-items: center; background: var(--sun); color: var(--sun-ink); font: 400 34px/1 var(--display); box-shadow: var(--shadow); transition: transform .2s; }
+.vid .play span { width: 84px; height: 84px; display: grid; place-items: center; background: #11141b; color: #f4c20d; font: 400 34px/1 var(--display); box-shadow: var(--shadow); transition: transform .2s; }
 .vid .play:hover span { transform: scale(1.08); }
 .vid .cap { padding: 12px 14px; display: flex; gap: 12px; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
 .vid .cap strong { font-size: 15px; line-height: 1.35; min-width: 0; }
