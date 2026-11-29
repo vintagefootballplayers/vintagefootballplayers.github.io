@@ -93,6 +93,9 @@ VFP.add({
     { id: "5Ft7EdrAC0Q", title: "Elías Figueroa, the Chilean Beckenbauer" }
   ],
   photos: [
+    { file: "assets/img/figueroa-espana82.jpg", year: 1982,
+      caption: { it: "La sua figurina Panini dell'album España 82.", en: "His Panini sticker from the España 82 album." },
+      author: "Panini", license: "fonte da verificare / source to be confirmed" },
     { file: "Elias_figueroa_joven.jpg", year: 1974,
       caption: { it: "Figueroa intorno al 1974.", en: "Figueroa around 1974." },
       author: "Autore sconosciuto / Unknown author", license: "Pubblico dominio / Public domain" },
