@@ -84,14 +84,16 @@ VFP.add({
     { id: "17W5uxnmTtE", title: "Spagna - Honduras 1-1, Mondiale 1982" }
   ],
   photos: [
+    { file: "assets/img/yearwood.jpg",
+      caption: { it: "Yearwood da allenatore.", en: "Yearwood as a coach." },
+      author: "Fonte da verificare", license: "source to be confirmed" },
+    { file: "assets/img/yearwood-figurina.jpg",
+      caption: { it: "Figurina con la maglia del Real Madrid fatta da Legion Catracha. Con il Madrid Yearwood non ha mai giocato.", en: "A sticker in a Real Madrid shirt made by Legion Catracha. Yearwood never played for Madrid." },
+      author: "Legion Catracha", license: "source to be confirmed" },
     { file: "Gilberto_Yearwood.JPG", year: 2008,
       caption: { it: "Yearwood nel 2008, allenatore dell'Honduras olimpico.", en: "Yearwood in 2008, coaching the Honduras Olympic team." },
       author: "JVC", license: "CC BY-SA 3.0" }
   ],
-  photosNote: {
-    it: "Su Wikimedia Commons c'è una sola foto libera di Yearwood, da allenatore. Nessuna da giocatore.",
-    en: "Wikimedia Commons has a single free photo of Yearwood, as a coach. None as a player."
-  },
   sources: [
     { label: "Wikipedia (EN): Gilberto Yearwood", url: "https://en.wikipedia.org/wiki/Gilberto_Yearwood" },
     { label: "Wikipedia (ES): Gilberto Yearwood", url: "https://es.wikipedia.org/wiki/Gilberto_Yearwood" },
