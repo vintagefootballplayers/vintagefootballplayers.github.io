@@ -61,7 +61,8 @@
     var d = new Date(iso + "T12:00:00");
     return d.toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
-  function img(file, w) { return "https://commons.wikimedia.org/wiki/Special:FilePath/" + file + "?width=" + (w || 900); }
+  function isLocal(file) { return /^assets\//.test(file); }
+  function img(file, w) { if (isLocal(file)) return file; return "https://commons.wikimedia.org/wiki/Special:FilePath/" + file + "?width=" + (w || 900); }
   function commons(file) { return "https://commons.wikimedia.org/wiki/File:" + file; }
   function players() { return VFP.roster.map(function (s) { return VFP.players[s]; }).filter(Boolean); }
   function cvars(p) { return "--c:" + p.color + ";--k:" + p.ink; }
@@ -189,7 +190,7 @@
 
     var gal = (p.photos || []).map(function (f, i) {
       return '<figure><button type="button" data-photo="' + i + '" aria-label="' + esc(L(f.caption)) + '"><img src="' + img(f.file, 700) + '" alt="' + esc(L(f.caption)) + '" loading="lazy"></button>' +
-        '<figcaption>' + esc(L(f.caption)) + '<small>' + t("photoCredit") + ': ' + esc(f.author) + ' · ' + esc(f.license) + ' · <a href="' + commons(f.file) + '" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>';
+        '<figcaption>' + esc(L(f.caption)) + '<small>' + t("photoCredit") + ': ' + esc(f.author) + ' · ' + esc(f.license) + (isLocal(f.file) ? "" : ' · <a href="' + commons(f.file) + '" target="_blank" rel="noopener">Wikimedia Commons</a>') + '</small></figcaption></figure>';
     }).join("");
     if (!gal && p.photosNote) gal = '<p class="note" style="margin:0">' + esc(L(p.photosNote)) + '</p>';
 

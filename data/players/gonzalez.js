@@ -87,6 +87,9 @@ VFP.add({
     { id: "MZ5CTZ1P8sM", title: "Jorge \"Mágico\" González: goals & skills" }
   ],
   photos: [
+    { file: "assets/img/gonzalez-1982.jpg",
+      caption: { it: "González con la maglia di El Salvador.", en: "González in the El Salvador shirt." },
+      author: "Fonte da verificare / Source to be confirmed", license: "Diritti da verificare / Rights not confirmed" },
     { file: "FiZjPq2XkAUIfKu.jpg", year: 2025,
       caption: { it: "Murale con Mágico González e Diego Maradona a San Salvador.", en: "Mural of Mágico González and Diego Maradona in San Salvador." },
       author: "JeffLifes44", license: "Pubblico dominio / Public domain" },
