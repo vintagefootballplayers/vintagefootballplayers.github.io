@@ -10,6 +10,7 @@
     xi: [ 11 giocatori: prima il portiere, poi reparto per reparto dalla difesa
           all'attacco; in ogni reparto da destra a sinistra.
       { name: "Dragan Džajić", short: "Džajić", player: "dzajic",   player = slug se ha una scheda sul sito
+        number: 10,                                                 numero di maglia, facoltativo
         note: { it: "...", en: "..." } }                            facoltativa
     ],
     bench: [ { name: "...", player: "..." } ],   facoltativa
@@ -51,10 +52,10 @@ VFP.lineups = [
       { name: "David Alaba" },
       { name: "Herbert Prohaska" },
       { name: "Ernst Ocwirk" },
-      { name: "Toni Polster" },
-      { name: "Matthias Sindelar" },
-      { name: "Josef Bican" },
-      { name: "Hans Krankl", player: "krankl" }
+      { name: "Matthias Sindelar", number: 10 },
+      { name: "Josef Bican", number: 7 },
+      { name: "Toni Polster", number: 9 },
+      { name: "Hans Krankl", player: "krankl", number: 11 }
     ]
   }
 ];

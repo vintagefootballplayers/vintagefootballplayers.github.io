@@ -259,9 +259,14 @@
   }
 
   /* ---------- formazioni ---------- */
+  /* numeri di maglia: quelli indicati; agli altri la posizione in elenco, saltando i numeri già presi */
+  function shirtNumbers(l) {
+    var used = {}; l.xi.forEach(function (x) { if (x.number) used[x.number] = 1; });
+    return l.xi.map(function (x, i) { if (x.number) return x.number; var n = i + 1; while (used[n]) n++; used[n] = 1; return n; });
+  }
   function lineRows(l) {
-    var sizes = [1].concat(String(l.formation).split("-").map(Number)), rows = [], i = 0;
-    sizes.forEach(function (n) { rows.push(l.xi.slice(i, i + n).map(function (x, k) { return { x: x, n: i + k + 1 }; })); i += n; });
+    var sizes = [1].concat(String(l.formation).split("-").map(Number)), rows = [], i = 0, nums = shirtNumbers(l);
+    sizes.forEach(function (n) { rows.push(l.xi.slice(i, i + n).map(function (x, k) { return { x: x, n: nums[i + k] }; })); i += n; });
     return rows;
   }
   function shortName(x) { return x.short || x.name.split(" ").slice(-1)[0]; }
@@ -288,10 +293,10 @@
     document.title = t("lineups") + " · Vintage Football Players";
   }
   function renderLineup(l) {
-    var ls = lineups(), idx = ls.indexOf(l);
+    var ls = lineups(), idx = ls.indexOf(l), nums = shirtNumbers(l);
     var list = l.xi.map(function (x, i) {
       var pl = x.player && VFP.players[x.player];
-      return '<li><b class="mono">' + (i + 1) + '</b><div><strong>' + (pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name)) + '</strong>' +
+      return '<li><b class="mono">' + nums[i] + '</b><div><strong>' + (pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name)) + '</strong>' +
         (x.note ? '<p>' + esc(L(x.note)) + '</p>' : "") + '</div></li>';
     }).join("");
     var extra = (l.bench && l.bench.length ? '<h3>' + t("bench") + '</h3><p>' + l.bench.map(function (x) {
