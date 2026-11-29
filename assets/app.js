@@ -58,8 +58,9 @@
   function L(o) { return o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.it || "")); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmtDate(iso) {
-    var d = new Date(iso + "T12:00:00");
-    return d.toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+    var short = iso.length === 7, d = new Date((short ? iso + "-15" : iso) + "T12:00:00");
+    var o = short ? { month: "long", year: "numeric" } : { day: "numeric", month: "long", year: "numeric" };
+    return d.toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", o);
   }
   function isLocal(file) { return /^assets\//.test(file); }
   function img(file, w) { if (isLocal(file)) return file; return "https://commons.wikimedia.org/wiki/Special:FilePath/" + file + "?width=" + (w || 900); }
