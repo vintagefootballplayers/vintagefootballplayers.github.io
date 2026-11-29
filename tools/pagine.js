@@ -20,6 +20,8 @@ var fs = require("fs"), path = require("path"), vm = require("vm");
 var SITE = "https://vintagefootballplayers.github.io/";
 var ROOT = path.resolve(__dirname, "..");
 var NAME = "Vintage Football Players";
+/* verifica di Google Search Console */
+var GSC = "H2_GGsN_I6gHnbvdQZTA8ZpHwpoiZHUQ1EZMpqj-E1M";
 
 /* carica roster e giocatori come fa il browser */
 var ctx = {}; ctx.window = ctx;
@@ -71,6 +73,7 @@ function head(o) {
     '<title>' + esc(o.title) + '</title>\n' +
     '<meta name="description" content="' + esc(o.desc) + '">\n' +
     '<link rel="canonical" href="' + o.url + '">\n' +
+    (o.url === SITE ? '<meta name="google-site-verification" content="' + GSC + '">\n' : "") +
     '<link rel="alternate" hreflang="it" href="' + o.it + '">\n' +
     '<link rel="alternate" hreflang="en" href="' + o.en + '">\n' +
     '<link rel="alternate" hreflang="x-default" href="' + o.it + '">\n' +
