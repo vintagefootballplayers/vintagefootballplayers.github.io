@@ -91,6 +91,9 @@ VFP.add({
     { id: "whr8J0UpMoQ", title: "Dragan \"Piksi\" Stojković | All 1995 J1 League Goals | Part 1" }
   ],
   photos: [
+    { file: "assets/img/stojkovic-verona.jpg", year: 1991,
+      caption: { it: "Stojković con la maglia del Verona, stagione 1991-92.", en: "Stojković in the Verona shirt, 1991-92 season." },
+      author: "Fonte da verificare", license: "source to be confirmed" },
     { file: "Dragan_Stojkovic_Piksi_2024.png", year: 2024,
       caption: { it: "Stojković da ct della Serbia, marzo 2024.", en: "Stojković as Serbia coach, March 2024." },
       author: "Сборная России по футболу", license: "CC BY 3.0" }
