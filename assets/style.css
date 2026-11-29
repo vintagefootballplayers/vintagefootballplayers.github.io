@@ -143,6 +143,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .p-hero .first { font-family: var(--display); font-size: clamp(30px, 4vw, 54px); text-transform: uppercase; line-height: 1; }
 .p-hero .wrap > div:first-child { container-type: inline-size; min-width: 0; }
 .p-hero h1 { font-size: min(210px, calc(100cqi / (var(--len, 8) * .5))); white-space: nowrap; margin-top: 4px; }
+.p-hero h1.acc { padding-top: .2em; }
+.card .name h3.acc { padding-top: .2em; }
 .p-hero .nick { display: inline-block; margin-top: 16px; background: var(--k); color: var(--c); font: 400 22px/1 var(--display); text-transform: uppercase; padding: 6px 10px 4px; }
 .p-hero .tag { font-size: clamp(18px, 1.8vw, 22px); max-width: 40ch; margin: 18px 0 0; line-height: 1.4; }
 .p-hero dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; margin: 26px 0 32px; }

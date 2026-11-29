@@ -91,7 +91,7 @@
       (ph ? '<div class="pic"><img src="' + img(ph.file, 700) + '" alt="" loading="lazy" draggable="false" onerror="this.remove()"></div>' : "") +
       '<div class="ghost" aria-hidden="true">' + initials(p) + '</div>' +
       '<div class="num"><span>' + String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0") + '</span><span>' + esc(p.years) + '</span></div>' +
-      '<div class="name"><small>' + esc(p.first) + " · " + esc(L(p.nickname)) + '</small><h3 style="--len:' + p.last.length + '">' + esc(p.last) + '</h3>' +
+      '<div class="name"><small>' + esc(p.first) + " · " + esc(L(p.nickname)) + '</small><h3' + (/[^\x00-\x7F]/.test(p.last) ? ' class="acc"' : '') + ' style="--len:' + p.last.length + '">' + esc(p.last) + '</h3>' +
       '<p>' + esc(L(p.tagline)) + '</p>' +
       '<div class="chips"><span class="chip">' + esc(L(p.country)) + '</span><span class="chip">' + esc(L(p.position)) + '</span></div></div></a>';
   }
@@ -198,7 +198,7 @@
     app.innerHTML = shell(
       '<section class="p-hero" style="' + cvars(p) + '"><div class="wrap"><div>' +
       '<a class="back" href="#home">&larr; ' + t("home") + '</a>' +
-      '<div class="first">' + esc(p.first) + '</div><h1 style="--len:' + p.last.length + '">' + esc(p.last) + '</h1>' +
+      '<div class="first">' + esc(p.first) + '</div><h1' + (/[^\x00-\x7F]/.test(p.last) ? ' class="acc"' : '') + ' style="--len:' + p.last.length + '">' + esc(p.last) + '</h1>' +
       '<span class="nick">' + esc(L(p.nickname)) + '</span>' +
       '<p class="tag">' + esc(L(p.tagline)) + '</p><dl>' + meta + '</dl></div>' +
       '<figure class="p-photo" style="margin:0">' + (ph ? '<img src="' + img(ph.file, 1000) + '" alt="' + esc(p.first + " " + p.last) + '" onerror="this.parentNode.querySelector(\'figcaption\').remove();this.remove()"><figcaption>' + esc(ph.author) + ' · ' + esc(ph.license) + '</figcaption>' : "") +
