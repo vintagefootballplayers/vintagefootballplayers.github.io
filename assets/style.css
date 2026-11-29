@@ -258,3 +258,11 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 .p-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .p-cats a { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border: 1px solid currentColor; color: inherit; text-decoration: none; }
 .p-cats a:hover { background: var(--k); color: var(--c); }
+
+/* testo scritto nelle pagine per i motori di ricerca: l'app lo sostituisce;
+   compare solo se JavaScript non parte */
+.static { opacity: 0; animation: static-show 0s 2s forwards; padding-top: 32px; padding-bottom: 48px; }
+.static h1 { font-family: Anton, sans-serif; font-size: 48px; line-height: 1.05; margin: 12px 0; }
+.static h2 { font-family: Anton, sans-serif; font-size: 28px; margin: 28px 0 8px; }
+.static p, .static li { max-width: 70ch; line-height: 1.5; }
+@keyframes static-show { to { opacity: 1; } }

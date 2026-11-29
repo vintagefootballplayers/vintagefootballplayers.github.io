@@ -51,6 +51,9 @@
 
   var lang = "it";
   try { lang = localStorage.getItem("vfp-lang") || "it"; } catch (e) {}
+  /* pagine statiche /<slug>/ e /en/<slug>/: lingua e giocatore vengono dalla pagina */
+  var PAGE = window.VFP_PAGE || null;
+  if (PAGE && PAGE.lang) lang = PAGE.lang;
   if (!UI[lang]) lang = "it";
   var reelTimer = null;
 
@@ -69,16 +72,21 @@
   function cats() { return VFP.categories || []; }
   function catById(id) { return cats().filter(function (c) { return c.id === id; })[0]; }
   function tagsOf(p) { return (VFP.tags && VFP.tags[p.slug]) || []; }
+  /* indirizzi: sul sito ogni giocatore ha la sua pagina (yearwood/, en/yearwood/);
+     nell'anteprima in un solo file si usano gli indirizzi con # */
+  var HASH = window.VFP_HASH_LINKS === true;
+  function pHref(slug) { return HASH ? "#" + slug : (lang === "en" ? "en/" : "") + slug + "/"; }
+  function hHref(h) { return HASH ? "#" + h : (lang === "en" ? "en/" : "./") + "#" + h; }
   function cvars(p) { return "--c:" + p.color + ";--k:" + p.ink; }
   function initials(p) { return (p.first[0] + p.last.replace(/^O'/, "")[0]).toUpperCase(); }
 
   /* ---------- shell ---------- */
   function shell(inner) {
     return '<header class="top"><div class="wrap">' +
-      '<a class="logo" href="#home"><b>VFP</b><span class="long">Vintage Football Players</span></a>' +
+      '<a class="logo" href="' + hHref("home") + '"><b>VFP</b><span class="long">Vintage Football Players</span></a>' +
       '<nav class="nav" aria-label="Menu">' +
-      '<a href="#home" class="hide-s">' + t("players") + '</a>' +
-      '<a href="#progetto" class="hide-s">' + t("about") + '</a>' +
+      '<a href="' + hHref("home") + '" class="hide-s">' + t("players") + '</a>' +
+      '<a href="' + hHref("progetto") + '" class="hide-s">' + t("about") + '</a>' +
       '<span class="lang" role="group" aria-label="Lingua / Language">' +
       '<button type="button" data-lang="it" aria-pressed="' + (lang === "it") + '">IT</button>' +
       '<button type="button" data-lang="en" aria-pressed="' + (lang === "en") + '">EN</button></span>' +
@@ -90,7 +98,7 @@
   /* ---------- home ---------- */
   function cardHTML(p, i, n) {
     var ph = p.photos && p.photos[0];
-    return '<a class="card" style="' + cvars(p) + '" href="#' + p.slug + '" draggable="false">' +
+    return '<a class="card" style="' + cvars(p) + '" href="' + pHref(p.slug) + '" draggable="false">' +
       (ph ? '<div class="pic"><img src="' + img(ph.file, 700) + '" alt="" loading="lazy" draggable="false" onerror="this.remove()"></div>' : "") +
       '<div class="ghost" aria-hidden="true">' + initials(p) + '</div>' +
       '<div class="num"><span>' + String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0") + '</span><span>' + esc(p.years) + '</span></div>' +
@@ -104,12 +112,12 @@
     var ps = players().filter(function (p) { return !cat || tagsOf(p).indexOf(cat.id) >= 0; });
     var loop = !cat;
     var filters = cats().length ? '<div class="wrap cats" role="group" aria-label="' + t("cats") + '">' +
-      '<a href="#home" aria-current="' + (!cat) + '">' + t("all") + '</a>' +
-      cats().map(function (c) { return '<a href="#cat/' + c.id + '" aria-current="' + (cat === c) + '">' + esc(L(c.name)) + '</a>'; }).join("") +
+      '<a href="' + hHref("home") + '" aria-current="' + (!cat) + '">' + t("all") + '</a>' +
+      cats().map(function (c) { return '<a href="' + hHref("cat/" + c.id) + '" aria-current="' + (cat === c) + '">' + esc(L(c.name)) + '</a>'; }).join("") +
       '</div>' + (cat ? '<p class="wrap cat-desc">' + esc(L(cat.desc)) + '</p>' : "") : "";
     var cards = ps.map(function (p, i) { return cardHTML(p, i, ps.length); }).join("");
     var rows = ps.map(function (p) {
-      return '<a class="rowlink" style="' + cvars(p) + '" href="#' + p.slug + '"><i class="sw"></i>' +
+      return '<a class="rowlink" style="' + cvars(p) + '" href="' + pHref(p.slug) + '"><i class="sw"></i>' +
         '<h3>' + esc(p.last) + ' <span>' + esc(p.first) + '</span></h3>' +
         '<div class="meta">' + esc(L(p.country)) + " · " + esc(p.years) + '<br>' + p.totals.goals + " " + t("goals").toLowerCase() + " / " + p.totals.apps + " " + t("apps").toLowerCase() + '</div></a>';
     }).join("");
@@ -206,11 +214,11 @@
 
     app.innerHTML = shell(
       '<section class="p-hero" style="' + cvars(p) + '"><div class="wrap"><div>' +
-      '<a class="back" href="#home">&larr; ' + t("home") + '</a>' +
+      '<a class="back" href="' + hHref("home") + '">&larr; ' + t("home") + '</a>' +
       '<div class="first">' + esc(p.first) + '</div><h1' + (/[^\x00-\x7F]/.test(p.last) ? ' class="acc"' : '') + ' style="--len:' + p.last.length + '">' + esc(p.last) + '</h1>' +
       '<span class="nick">' + esc(L(p.nickname)) + '</span>' +
       '<p class="tag">' + esc(L(p.tagline)) + '</p>' +
-      (tagsOf(p).length ? '<div class="p-cats">' + tagsOf(p).map(function (id) { var c = catById(id); return c ? '<a href="#cat/' + c.id + '">' + esc(L(c.name)) + '</a>' : ""; }).join("") + '</div>' : "") +
+      (tagsOf(p).length ? '<div class="p-cats">' + tagsOf(p).map(function (id) { var c = catById(id); return c ? '<a href="' + hHref("cat/" + c.id) + '">' + esc(L(c.name)) + '</a>' : ""; }).join("") + '</div>' : "") +
       '<dl>' + meta + '</dl></div>' +
       '<figure class="p-photo" style="margin:0">' + (ph ? '<img src="' + img(ph.file, 1000) + '" alt="' + esc(p.first + " " + p.last) + '" onerror="this.parentNode.querySelector(\'figcaption\').remove();this.remove()"><figcaption>' + esc(ph.author) + ' · ' + esc(ph.license) + '</figcaption>' : "") +
       '<div class="ph-empty" aria-hidden="true">' + initials(p) + '</div></figure>' +
@@ -231,12 +239,12 @@
       (p.sources || []).map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></li>'; }).join("") + '</ul></div></section>' +
       '</div>' +
       '<nav class="pager" aria-label="' + t("players") + '">' +
-      '<a class="prev" style="' + cvars(prev) + '" href="#' + prev.slug + '"><span>&larr; ' + t("prev") + '</span><strong>' + esc(prev.last) + '</strong></a>' +
-      '<a class="next" style="' + cvars(next) + '" href="#' + next.slug + '"><span>' + t("next") + ' &rarr;</span><strong>' + esc(next.last) + '</strong></a></nav>' +
+      '<a class="prev" style="' + cvars(prev) + '" href="' + pHref(prev.slug) + '"><span>&larr; ' + t("prev") + '</span><strong>' + esc(prev.last) + '</strong></a>' +
+      '<a class="next" style="' + cvars(next) + '" href="' + pHref(next.slug) + '"><span>' + t("next") + ' &rarr;</span><strong>' + esc(next.last) + '</strong></a></nav>' +
       '<dialog class="lightbox" id="lightbox"><button class="btn-sq" type="button" data-close aria-label="' + t("close") + '">&times;</button><img alt=""><p></p></dialog>'
     );
     drawBars(p, "apps");
-    document.title = p.first + " " + p.last + " · Vintage Football Players";
+    document.title = p.first + " " + p.last + (lang === "it" ? ": storia, statistiche e foto" : ": story, stats and photos") + " · Vintage Football Players";
   }
 
   function drawBars(p, metric) {
@@ -260,7 +268,11 @@
   /* ---------- eventi ---------- */
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-lang]");
-    if (b) { lang = b.getAttribute("data-lang"); try { localStorage.setItem("vfp-lang", lang); } catch (x) {} document.documentElement.lang = lang; route(true); return; }
+    if (b) {
+      lang = b.getAttribute("data-lang"); try { localStorage.setItem("vfp-lang", lang); } catch (x) {}
+      if (!HASH) { var cs = currentSlug(); location.assign(new URL(VFP.players[cs] ? pHref(cs) : hHref(cs || "home"), document.baseURI).href); return; }
+      document.documentElement.lang = lang; route(true); return;
+    }
     var m = e.target.closest("[data-metric]");
     if (m) {
       document.querySelectorAll("[data-metric]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === m)); });
@@ -290,12 +302,12 @@
   });
 
   var lastWasFilter = false;
-  function currentSlug() { return decodeURIComponent((location.hash || "").replace(/^#/, "")); }
+  function currentSlug() { var h = decodeURIComponent((location.hash || "").replace(/^#/, "")); return h || (PAGE && PAGE.slug) || ""; }
   function route(keepScroll) {
     var s = currentSlug();
     document.documentElement.lang = lang;
     if (VFP.players[s]) { renderPlayer(VFP.players[s]); if (!keepScroll) window.scrollTo(0, 0); return; }
-    document.title = "Vintage Football Players";
+    document.title = "Vintage Football Players: " + (lang === "it" ? "calciatori del passato da non dimenticare" : "footballers of the past worth remembering");
     var catId = /^cat\//.test(s) ? s.slice(4) : null;
     var y = window.scrollY;
     renderHome(catId);
@@ -315,6 +327,11 @@
         var sc = document.createElement("script"); sc.src = "data/players/" + s + ".js"; sc.onload = res; sc.onerror = res; document.head.appendChild(sc);
       });
     }));
+  }
+  if (!HASH && !PAGE) {
+    var h0 = currentSlug();
+    if (VFP.roster.indexOf(h0) >= 0) { location.replace(new URL(pHref(h0), document.baseURI).href); return; }
+    if (lang === "en") { location.replace(new URL("en/" + location.hash, document.baseURI).href); return; }
   }
   loadAll().then(function () { route(false); });
 })();
