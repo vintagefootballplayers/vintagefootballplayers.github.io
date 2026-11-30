@@ -111,5 +111,34 @@ VFP.lineups = [
       { name: "Ronaldinho", number: 11,
       photo: { file: "assets/img/formazioni/brasile/ronaldinho.jpg", source: "2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg", author: "Web Summit", license: "CC BY 2.0" } }
     ]
+  },
+  {
+    slug: "jugoslavia",
+    title: { it: "La Jugoslavia migliore di tutti i tempi", en: "Yugoslavia's all-time best XI" },
+    formation: "4-2-3-1",
+    color: "#0c4076", ink: "#ffffff",
+    xi: [
+      { name: "Jan Oblak", number: 1,
+        photo: { file: "assets/img/formazioni/jugoslavia/oblak.jpg", source: "Jan_Oblak_2019.jpg", author: "Анна Нэсси", license: "CC BY-SA 3.0" } },
+      { name: "Darijo Srna", number: 2,
+        photo: { file: "assets/img/formazioni/jugoslavia/srna.jpg", source: "Darijo_Srna_2020.jpg", author: "football.ua", license: "CC BY-SA 3.0" } },
+      { name: "Velibor Vasović", number: 5,
+        photo: { file: "assets/img/formazioni/jugoslavia/vasovic.jpg", source: "Velibor_Vasovic.jpg", author: "Ron Kroon / Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } },
+      { name: "Siniša Mihajlović", number: 4,
+        photo: { file: "assets/img/formazioni/jugoslavia/mihajlovic.jpg", source: "Sinisa_2015_%28cropped%29.jpg", author: "Photo2023", license: "CC0" } },
+      { name: "Robert Jarni", number: 3 },
+      { name: "Vladimir Jugović", number: 6,
+        photo: { file: "assets/img/formazioni/jugoslavia/jugovic.jpg", source: "Jugovic_2019.jpg", author: "Gagibgd", license: "CC BY-SA 4.0" } },
+      { name: "Luka Modrić", number: 7,
+        photo: { file: "assets/img/formazioni/jugoslavia/modric.jpg", source: "Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg", author: "Bryan Berlin", license: "CC BY-SA 4.0" } },
+      { name: "Dejan Savićević", number: 9,
+        photo: { file: "assets/img/formazioni/jugoslavia/savicevic.jpg", source: "Dejan_Savi%C4%87evi%C4%87.jpg", author: "Christophe95", license: "CC BY-SA 3.0" } },
+      { name: "Dragan Stojković", player: "stojkovic", number: 8,
+        photo: { file: "assets/img/formazioni/jugoslavia/stojkovic.jpg", source: "Dragan_Stojkovic_Piksi_2024.png", author: "Сборная России по футболу", license: "CC BY 3.0" } },
+      { name: "Dragan Džajić", player: "dzajic", number: 11,
+        photo: { file: "assets/img/formazioni/jugoslavia/dzajic.jpg", source: "Dragan_D%C5%BEaji%C4%87_%28cropped%29.jpg", author: "Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } },
+      { name: "Edin Džeko", number: 10,
+        photo: { file: "assets/img/formazioni/jugoslavia/dzeko.jpg", source: "20150331_2026_AUT_BIH_2177_Edin_D%C5%BEeko_%28cropped%29.jpg", author: "Ailura", license: "CC BY-SA 3.0 at" } }
+    ]
   }
 ];
