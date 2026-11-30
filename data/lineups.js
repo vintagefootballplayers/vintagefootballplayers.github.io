@@ -12,7 +12,10 @@
       { name: "Dragan Džajić", short: "Džajić", player: "dzajic",   player = slug se ha una scheda sul sito
         number: 10,                                                 numero di maglia, facoltativo
         nat: "SRB",                                                 sigla FIFA della nazionale, facoltativa
-        note: { it: "...", en: "..." } }                            facoltativa
+        note: { it: "...", en: "..." },                             facoltativa
+        photo: { file: "assets/img/...", source: "File_Commons.jpg",   facoltativa: icona tonda sul campo;
+                 author: "...", license: "..." } }                    se una formazione ha foto, chi non
+                                                                      ce l'ha mostra le iniziali
     ],
     bench: [ { name: "...", player: "..." } ],   facoltativa
     coach: { name: "..." }                       facoltativo
@@ -78,5 +81,35 @@ VFP.lineups = [
       { name: "Dwight Yorke", nat: "TRI", number: 11 }
     ],
     coach: { name: "Bruce Arena", nat: "USA" }
+  },
+  {
+    slug: "brasile",
+    title: { it: "Il Brasile migliore di tutti i tempi", en: "Brazil's all-time best XI" },
+    formation: "4-2-4",
+    color: "#ffdc02", ink: "#00562a",
+    xi: [
+      { name: "Gilmar", number: 1,
+      photo: { file: "assets/img/formazioni/brasile/gilmar.jpg", source: "Gilmar_(cropped).jpg", author: "Aftonbladet", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Cafu", number: 2,
+      photo: { file: "assets/img/formazioni/brasile/cafu.jpg", source: "Cafu_-_26.02.2026_-_Cerim%C3%B4nia_de_apresenta%C3%A7%C3%A3o_das_ta%C3%A7as_da_Copa_do_Mundo_de_2026.jpg", author: "Lula Oficial", license: "CC BY-SA 4.0" } },
+      { name: "Bellini", number: 4,
+      photo: { file: "assets/img/formazioni/brasile/bellini.jpg", source: "Bellini%2C_jogador_de_futebol%2C_1961.tif", author: "Arquivo Nacional", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Thiago Silva", short: "Thiago Silva", number: 5,
+      photo: { file: "assets/img/formazioni/brasile/thiagosilva.jpg", source: "20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Thiago_Silva_850_1582.jpg", author: "Granada", license: "CC BY-SA 4.0" } },
+      { name: "Roberto Carlos", short: "Roberto Carlos", number: 3,
+      photo: { file: "assets/img/formazioni/brasile/robertocarlos.jpg", source: "LS3_1288_%2853332367864%29_%28cropped%29.jpg", author: "Web Summit", license: "CC BY 2.0" } },
+      { name: "Sócrates", number: 8,
+      photo: { file: "assets/img/formazioni/brasile/socrates.jpg", source: "Socrates_elgrafico_1983.jpg", author: "El Gráfico", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Didi", number: 6,
+      photo: { file: "assets/img/formazioni/brasile/didi.jpg", source: "Waldir_Pereira_1958.jpg", author: "Emilio Ronchini (Mondadori)", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Garrincha", number: 7,
+      photo: { file: "assets/img/formazioni/brasile/garrincha.jpg", source: "Manoel_Francisco_dos_Santos-Garrincha.jpg", author: "El Gráfico", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Ronaldo", number: 9,
+      photo: { file: "assets/img/formazioni/brasile/ronaldo.jpg", source: "12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg", author: "Lula Oficial", license: "CC BY-SA 4.0" } },
+      { name: "Pelé", number: 10,
+      photo: { file: "assets/img/formazioni/brasile/pele.jpg", source: "Pele_con_brasil_%28cropped%29.jpg", author: "El Gráfico", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Ronaldinho", number: 11,
+      photo: { file: "assets/img/formazioni/brasile/ronaldinho.jpg", source: "2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg", author: "Web Summit", license: "CC BY 2.0" } }
+    ]
   }
 ];

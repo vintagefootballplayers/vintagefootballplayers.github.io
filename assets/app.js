@@ -270,12 +270,18 @@
     return rows;
   }
   function shortName(x) { return x.short || x.name.split(" ").slice(-1)[0]; }
+  function initials(n) { return n.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
+  /* icona tonda: foto se c'è, altrimenti le iniziali; il numero va in un bollino */
+  function face(x, n) {
+    return '<b class="ph">' + (x.photo ? '<img src="' + esc(img(x.photo.file, 200)) + '" alt="" loading="lazy">' : '<em>' + esc(initials(x.name)) + '</em>') + '<sup class="no mono">' + n + '</sup></b>';
+  }
   function pitch(l, mini) {
+    var faces = !mini && l.xi.some(function (x) { return x.photo; });
     return '<div class="pitch' + (mini ? " mini" : "") + '" style="' + cvars(l) + '" role="img" aria-label="' + esc(l.formation + ": " + l.xi.map(function (x) { return x.name; }).join(", ")) + '">' +
       '<i class="pl-half"></i><i class="pl-circle"></i><i class="pl-box pl-t"></i><i class="pl-box pl-b"></i>' +
       lineRows(l).reverse().map(function (row) {
         return '<div class="pl-row">' + row.slice().reverse().map(function (o) {
-          return '<span class="tok"><b>' + o.n + '</b>' + (mini ? "" : '<span>' + esc(shortName(o.x)) + '</span>' + (o.x.nat ? '<small class="mono">' + esc(o.x.nat) + '</small>' : "")) + '</span>';
+          return '<span class="tok' + (faces ? " face" : "") + '">' + (faces ? face(o.x, o.n) : '<b>' + o.n + '</b>') + (mini ? "" : '<span>' + esc(shortName(o.x)) + '</span>' + (o.x.nat ? '<small class="mono">' + esc(o.x.nat) + '</small>' : "")) + '</span>';
         }).join("") + '</div>';
       }).join("") + '</div>';
   }
@@ -304,7 +310,11 @@
       var pl = x.player && VFP.players[x.player];
       return pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name);
     }).join(", ") + '</p>' : "") +
-      (l.coach ? '<h3>' + t("coach") + '</h3><p>' + esc(l.coach.name) + (l.coach.nat ? ' <span class="nat mono">' + esc(l.coach.nat) + '</span>' : "") + '</p>' : "");
+      (l.coach ? '<h3>' + t("coach") + '</h3><p>' + esc(l.coach.name) + (l.coach.nat ? ' <span class="nat mono">' + esc(l.coach.nat) + '</span>' : "") + '</p>' : "") +
+      (l.xi.some(function (x) { return x.photo; }) ? '<h3>' + t("photos") + '</h3><ul class="lu-credits">' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
+        var f = x.photo;
+        return '<li>' + (f.source ? '<a href="' + commons(f.source) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + ': ' + esc(f.author) + ' · ' + esc(L(f.license)) + '</li>';
+      }).join("") + '</ul>' : "");
     var pager = ls.length > 1 ? (function () {
       var prev = ls[(idx - 1 + ls.length) % ls.length], next = ls[(idx + 1) % ls.length];
       return '<nav class="pager" aria-label="' + t("lineups") + '">' +

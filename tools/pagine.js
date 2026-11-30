@@ -176,8 +176,8 @@ players.forEach(function (p) {
 
 /* formazioni */
 var LU = {
-  it: { title: "Formazioni a tema · " + NAME, desc: "Formazioni a tema di tutti i tempi: undici giocatori, un modulo e il perché di ogni scelta.", h1: "Formazioni", xi: "Gli undici", bench: "Panchina", coach: "Allenatore" },
-  en: { title: "Themed line-ups · " + NAME, desc: "All-time themed line-ups: eleven players, a formation and the reason for each choice.", h1: "Line-ups", xi: "The eleven", bench: "Bench", coach: "Coach" }
+  it: { title: "Formazioni a tema · " + NAME, desc: "Formazioni a tema di tutti i tempi: undici giocatori, un modulo e il perché di ogni scelta.", h1: "Formazioni", xi: "Gli undici", bench: "Panchina", coach: "Allenatore", photos: "Foto" },
+  en: { title: "Themed line-ups · " + NAME, desc: "All-time themed line-ups: eleven players, a formation and the reason for each choice.", h1: "Line-ups", xi: "The eleven", bench: "Bench", coach: "Coach", photos: "Photos" }
 };
 function luList(lang) {
   return '<ul>' + lineups.map(function (l) {
@@ -204,6 +204,9 @@ if (lineups.length) {
         '<h2>' + LU[lang].xi + '</h2><ol>' + l.xi.map(function (x) { return '<li>' + luName(x, lang) + (x.note ? ': ' + esc(L(x.note, lang)) : "") + '</li>'; }).join("") + '</ol>' +
         (l.bench && l.bench.length ? '<h2>' + LU[lang].bench + '</h2><p>' + l.bench.map(function (x) { return luName(x, lang); }).join(", ") + '</p>' : "") +
         (l.coach ? '<h2>' + LU[lang].coach + '</h2><p>' + esc(l.coach.name) + '</p>' : "") +
+        (l.xi.some(function (x) { return x.photo; }) ? '<h2>' + LU[lang].photos + '</h2><ul>' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
+          return '<li>' + esc(x.name) + ': ' + esc(x.photo.author) + ', ' + esc(L(x.photo.license, lang)) + (x.photo.source ? ', <a href="https://commons.wikimedia.org/wiki/File:' + esc(x.photo.source) + '" rel="nofollow">Wikimedia Commons</a>' : "") + '</li>';
+        }).join("") + '</ul>' : "") +
         '<h2>' + LU[lang].h1 + '</h2>' + luList(lang) + '</article></div>\n';
       write(pre + "formazioni/" + l.slug + "/index.html", head({
         lang: lang, base: lang === "en" ? "../../../" : "../../",
