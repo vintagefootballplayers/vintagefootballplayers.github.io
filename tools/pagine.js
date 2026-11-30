@@ -65,7 +65,7 @@ function date(iso, lang) {
 function url(lang, slug) { return SITE + (lang === "en" ? "en/" : "") + (slug ? slug + "/" : ""); }
 function photoUrl(f) {
   if (/^assets\//.test(f.file)) return SITE + f.file;
-  return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f.file) + "?width=1200";
+  return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(decodeURIComponent(f.file)) + "?width=1200";
 }
 
 function head(o) {
