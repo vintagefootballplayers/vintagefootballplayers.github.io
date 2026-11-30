@@ -313,7 +313,7 @@
       (l.coach ? '<h3>' + t("coach") + '</h3><p>' + esc(l.coach.name) + (l.coach.nat ? ' <span class="nat mono">' + esc(l.coach.nat) + '</span>' : "") + '</p>' : "") +
       (l.xi.some(function (x) { return x.photo; }) ? '<h3>' + t("photos") + '</h3><ul class="lu-credits">' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
         var f = x.photo;
-        return '<li>' + (f.source ? '<a href="' + commons(f.source) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + ': ' + esc(f.author) + ' · ' + esc(L(f.license)) + '</li>';
+        return '<li>' + (f.source ? '<a href="' + commons(f.source) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + ': ' + esc(L(f.author)) + ' · ' + esc(L(f.license)) + '</li>';
       }).join("") + '</ul>' : "");
     var pager = ls.length > 1 ? (function () {
       var prev = ls[(idx - 1 + ls.length) % ls.length], next = ls[(idx + 1) % ls.length];

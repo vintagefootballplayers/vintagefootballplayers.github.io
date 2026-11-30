@@ -205,7 +205,7 @@ if (lineups.length) {
         (l.bench && l.bench.length ? '<h2>' + LU[lang].bench + '</h2><p>' + l.bench.map(function (x) { return luName(x, lang); }).join(", ") + '</p>' : "") +
         (l.coach ? '<h2>' + LU[lang].coach + '</h2><p>' + esc(l.coach.name) + '</p>' : "") +
         (l.xi.some(function (x) { return x.photo; }) ? '<h2>' + LU[lang].photos + '</h2><ul>' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
-          return '<li>' + esc(x.name) + ': ' + esc(x.photo.author) + ', ' + esc(L(x.photo.license, lang)) + (x.photo.source ? ', <a href="https://commons.wikimedia.org/wiki/File:' + esc(x.photo.source) + '" rel="nofollow">Wikimedia Commons</a>' : "") + '</li>';
+          return '<li>' + esc(x.name) + ': ' + esc(L(x.photo.author, lang)) + ', ' + esc(L(x.photo.license, lang)) + (x.photo.source ? ', <a href="https://commons.wikimedia.org/wiki/File:' + esc(x.photo.source) + '" rel="nofollow">Wikimedia Commons</a>' : "") + '</li>';
         }).join("") + '</ul>' : "") +
         '<h2>' + LU[lang].h1 + '</h2>' + luList(lang) + '</article></div>\n';
       write(pre + "formazioni/" + l.slug + "/index.html", head({
