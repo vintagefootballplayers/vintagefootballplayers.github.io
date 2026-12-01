@@ -413,7 +413,7 @@
     if (!missing.length) return Promise.resolve();
     return Promise.all(missing.map(function (s) {
       return new Promise(function (res) {
-        var sc = document.createElement("script"); sc.src = "data/players/" + s + ".js"; sc.onload = res; sc.onerror = res; document.head.appendChild(sc);
+        var sc = document.createElement("script"); sc.src = "data/players/" + s + ".js" + (window.VFP_V ? "?v=" + window.VFP_V : ""); sc.onload = res; sc.onerror = res; document.head.appendChild(sc);
       });
     }));
   }

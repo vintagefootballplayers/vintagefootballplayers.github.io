@@ -28,6 +28,15 @@ var ctx = {}; ctx.window = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "data/roster.js"), "utf8"), ctx);
 var VFP = ctx.VFP;
+
+/* versione dei file: cambia quando cambia il contenuto, così i browser
+   non usano copie vecchie di CSS e JS rimaste in cache */
+var VER = (function () {
+  var h = require("crypto").createHash("sha1");
+  ["assets/app.js", "assets/style.css", "data/roster.js", "data/lineups.js"].forEach(function (f) { h.update(fs.readFileSync(path.join(ROOT, f))); });
+  fs.readdirSync(path.join(ROOT, "data/players")).sort().forEach(function (f) { h.update(fs.readFileSync(path.join(ROOT, "data/players", f))); });
+  return h.digest("hex").slice(0, 8);
+})();
 VFP.roster.forEach(function (s) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, "data/players", s + ".js"), "utf8"), ctx);
 });
@@ -90,12 +99,13 @@ function head(o) {
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">\n' +
-    '<link rel="stylesheet" href="assets/style.css">\n' +
+    '<link rel="stylesheet" href="assets/style.css?v=' + VER + '">\n' +
+    '<script>window.VFP_V = "' + VER + '";</script>\n' +
     (o.page ? '<script>window.VFP_PAGE = ' + JSON.stringify(o.page) + ';</script>\n' : "") +
     '</head>\n<body>\n';
 }
 function foot() {
-  return '<script src="data/roster.js"></script>\n<script src="data/lineups.js"></script>\n<script src="assets/app.js"></script>\n</body>\n</html>\n';
+  return '<script src="data/roster.js?v=' + VER + '"></script>\n<script src="data/lineups.js?v=' + VER + '"></script>\n<script src="assets/app.js?v=' + VER + '"></script>\n</body>\n</html>\n';
 }
 
 /* elenco giocatori con link veri: serve ai motori per trovare le schede */
