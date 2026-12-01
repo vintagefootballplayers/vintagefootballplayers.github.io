@@ -270,10 +270,10 @@
     return rows;
   }
   function shortName(x) { return x.short || x.name.split(" ").slice(-1)[0]; }
-  function initials(n) { return n.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
+  function nameInitials(n) { return n.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
   /* icona tonda: foto se c'è, altrimenti le iniziali; il numero va in un bollino */
   function face(x, n) {
-    return '<b class="ph">' + (x.photo ? '<img src="' + esc(img(x.photo.file, 200)) + '" alt="" loading="lazy">' : '<em>' + esc(initials(x.name)) + '</em>') + '<sup class="no mono">' + n + '</sup></b>';
+    return '<b class="ph">' + (x.photo ? '<img src="' + esc(img(x.photo.file, 200)) + '" alt="" loading="lazy">' : '<em>' + esc(nameInitials(x.name)) + '</em>') + '<sup class="no mono">' + n + '</sup></b>';
   }
   function pitch(l, mini) {
     var faces = !mini && l.xi.some(function (x) { return x.photo; });
