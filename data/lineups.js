@@ -141,5 +141,35 @@ VFP.lineups = [
       { name: "Edin Džeko", number: 10,
         photo: { file: "assets/img/formazioni/jugoslavia/dzeko.jpg", source: "20150331_2026_AUT_BIH_2177_Edin_D%C5%BEeko_%28cropped%29.jpg", author: "Ailura", license: "CC BY-SA 3.0 at" } }
     ]
+  },
+  {
+    slug: "urss",
+    title: { it: "La migliore URSS di sempre", en: "The USSR's all-time best XI" },
+    formation: "4-3-3",
+    color: "#a8001c", ink: "#ffd23f",
+    xi: [
+      { name: "Rinat Dasaev", number: 1,
+        photo: { file: "assets/img/formazioni/urss/dasaev.jpg", source: "Rinat_Dasaev.jpg", author: "Дмитрий Голубович", license: "CC BY-SA 3.0" } },
+      { name: "Vladimir Bessonov", number: 2,
+        photo: { file: "assets/img/formazioni/urss/bessonov.jpg", source: "Volodymyr_Bezsonov.JPG", author: "Fcvolyn.com", license: "CC BY-SA 1.0" } },
+      { name: "Albert Šesternëv", number: 5,
+        photo: { file: "assets/img/formazioni/urss/shesternyov.jpg", source: "Albert_Shesternyov_Panini_1970.jpg", author: "Panini", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Kakha Kaladze", number: 6,
+        photo: { file: "assets/img/formazioni/urss/kaladze.jpg", source: "Kakha_Kaladze_2021.png", author: "Real TV", license: "CC BY-SA 4.0" } },
+      { name: "Anatolij Demianenko", number: 3,
+        photo: { file: "assets/img/formazioni/urss/demianenko.jpg", source: "Anatoliy_Demyanenko.jpeg", author: "Маркиян Лысейко", license: "CC BY-SA 3.0" } },
+      { name: "Henrikh Mkhitaryan", number: 8,
+        photo: { file: "assets/img/formazioni/urss/mkhitaryan.jpg", source: "Henrikh_Mkhitaryan_2017.jpg", author: "Дмитрий Голубович", license: "CC BY-SA 3.0" } },
+      { name: "Valerij Voronin", number: 4,
+        photo: { file: "assets/img/formazioni/urss/voronin.jpg", source: "Valery_Voronin_1966.jpg", author: "Dmitry Donskoy", license: "CC BY-SA 3.0" } },
+      { name: "Davit Kipiani", player: "kipiani", number: 10,
+        photo: { file: "assets/img/formazioni/urss/kipiani.jpg", source: "David_Kipiani.1981.jpg", author: "Hans van Dijk / Anefo", license: "CC0" } },
+      { name: "Igor Belanov", number: 7,
+        photo: { file: "assets/img/formazioni/urss/belanov.jpg", source: "Ihor_Belanov.jpeg", author: "Илья Хохлов", license: "CC BY-SA 3.0" } },
+      { name: "Andriy Shevchenko", number: 9,
+        photo: { file: "assets/img/formazioni/urss/shevchenko.jpg", source: "Andriy_Shevchenko_Volia_Space_03_%28cropped%29.png", author: { it: "Ministero della gioventù e dello sport dell'Ucraina", en: "Ministry of Youth and Sports of Ukraine" }, license: "CC BY 4.0" } },
+      { name: "Oleg Blokhin", number: 11,
+        photo: { file: "assets/img/formazioni/urss/blokhin.jpg", source: "Oleg_Blokhin2013.jpg", author: "Илья Хохлов", license: "CC BY-SA 3.0" } }
+    ]
   }
 ];
