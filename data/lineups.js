@@ -171,5 +171,35 @@ VFP.lineups = [
       { name: "Oleg Blokhin", number: 11,
         photo: { file: "assets/img/formazioni/urss/blokhin.jpg", source: "Oleg_Blokhin2013.jpg", author: "Илья Хохлов", license: "CC BY-SA 3.0" } }
     ]
+  },
+  {
+    slug: "europa70",
+    title: { it: "L'Europa degli anni '70", en: "Europe's 1970s XI" },
+    formation: "4-3-3",
+    color: "#003399", ink: "#ffcc00",
+    xi: [
+      { name: "Dino Zoff", nat: "ITA", number: 1,
+        photo: { file: "assets/img/formazioni/europa70/zoff.jpg", source: "Dino_Zoff_%281974%29.jpg", author: "Bert Verhoeff / Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } },
+      { name: "Berti Vogts", nat: "FRG", number: 2,
+        photo: { file: "assets/img/formazioni/europa70/vogts.jpg", source: "Berti_Vogts_M%C3%A9xico_70.jpg", author: "Panini", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Franz Beckenbauer", nat: "FRG", number: 4,
+        photo: { file: "assets/img/formazioni/europa70/beckenbauer.jpg", source: "Franz_Beckenbauer_1972.jpg", author: { it: "Autore sconosciuto", en: "Unknown author" }, license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Bobby Moore", nat: "ENG", number: 5,
+        photo: { file: "assets/img/formazioni/europa70/moore.jpg", source: "Bobby_Moore_1969.jpg", author: "Eric Koch / Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } },
+      { name: "Giacinto Facchetti", nat: "ITA", number: 3,
+        photo: { file: "assets/img/formazioni/europa70/facchetti.jpg", source: "Giacinto_Facchetti_M%C3%A9xico_70.jpg", author: "Panini", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Johan Neeskens", nat: "NED", number: 6,
+        photo: { file: "assets/img/formazioni/europa70/neeskens.jpg", source: "Johan_Neeskens_1974.jpg", author: "Rob Mieremet / Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } },
+      { name: "Günter Netzer", nat: "FRG", number: 8,
+        photo: { file: "assets/img/formazioni/europa70/netzer.jpg", source: "Autogrammstunde_mit_Fu%C3%9Fballspieler_G%C3%BCnter_Netzer_%28Kiel_66.107%29.jpg", author: "Friedrich Magnussen, Stadtarchiv Kiel", license: "CC BY-SA 3.0 de" } },
+      { name: "Johan Cruijff", short: "Cruijff", nat: "NED", number: 10,
+        photo: { file: "assets/img/formazioni/europa70/cruyff.jpg", source: "Johan_Cruijff_%281974%29.jpg", author: "Rob Mieremet / Anefo, Nationaal Archief", license: "CC0" } },
+      { name: "Kevin Keegan", nat: "ENG", number: 7,
+        photo: { file: "assets/img/formazioni/europa70/keegan.jpg", source: "FC_Z%C3%BCrich_against_Liverpool_-_Kevin_Keegan_%28cropped%29.jpg", author: "Comet Photo AG, ETH-Bibliothek Zürich", license: "CC BY-SA 4.0" } },
+      { name: "Gerd Müller", nat: "FRG", number: 9,
+        photo: { file: "assets/img/formazioni/europa70/muller.jpg", source: "Gerd_M%C3%BCller_M%C3%A9xico_70.png", author: "Panini", license: { it: "Pubblico dominio", en: "Public domain" } } },
+      { name: "Dragan Džajić", player: "dzajic", nat: "YUG", number: 11,
+        photo: { file: "assets/img/formazioni/europa70/dzajic.jpg", source: "Dragan_D%C5%BEaji%C4%87_%28cropped%29.jpg", author: "Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } }
+    ]
   }
 ];
