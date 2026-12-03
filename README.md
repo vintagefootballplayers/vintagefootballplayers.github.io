@@ -20,3 +20,7 @@ Sito statico (HTML, CSS, JavaScript senza dipendenze), bilingue italiano/inglese
 ## Pubblicazione
 
 Funziona così com'è su GitHub Pages (Settings > Pages > branch `main`, cartella root) o su Netlify (trascinando la cartella).
+
+## Statistiche visite
+
+Le pagine includono GoatCounter (senza cookie, nessun banner privacy). Il codice sito è nella variabile `GOATCOUNTER` di `tools/pagine.js`; le statistiche si leggono su https://vintagefootballplayers.goatcounter.com dopo il login.

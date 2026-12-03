@@ -77,6 +77,9 @@ function photoUrl(f) {
   return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(decodeURIComponent(f.file)) + "?width=1200";
 }
 
+/* statistiche visite: https://vintagefootballplayers.goatcounter.com (GoatCounter, senza cookie) */
+var GOATCOUNTER = "vintagefootballplayers";
+
 function head(o) {
   return '<!doctype html>\n<html lang="' + o.lang + '">\n<head>\n<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
@@ -105,7 +108,8 @@ function head(o) {
     '</head>\n<body>\n';
 }
 function foot() {
-  return '<script src="data/roster.js?v=' + VER + '"></script>\n<script src="data/lineups.js?v=' + VER + '"></script>\n<script src="assets/app.js?v=' + VER + '"></script>\n</body>\n</html>\n';
+  return '<script src="data/roster.js?v=' + VER + '"></script>\n<script src="data/lineups.js?v=' + VER + '"></script>\n<script src="assets/app.js?v=' + VER + '"></script>\n' +
+    '<script data-goatcounter="https://' + GOATCOUNTER + '.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n';
 }
 
 /* elenco giocatori con link veri: serve ai motori per trovare le schede */
