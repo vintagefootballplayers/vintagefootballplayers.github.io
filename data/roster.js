@@ -5,7 +5,7 @@
   2. aggiungi qui lo slug.
 */
 window.VFP = window.VFP || { players: {}, add: function (p) { this.players[p.slug] = p; } };
-VFP.roster = ["stojkovic", "figueroa", "oneill", "krankl", "asparuhov", "gonzalez", "georgescu", "sliskovic", "dzajic", "milla", "basler", "meroni", "friday", "riquelme", "zamora", "bojan", "yearwood", "letissier", "kipiani", "sparwasser"];
+VFP.roster = ["stojkovic", "figueroa", "oneill", "krankl", "asparuhov", "gonzalez", "georgescu", "sliskovic", "dzajic", "milla", "basler", "meroni", "friday", "riquelme", "zamora", "bojan", "yearwood", "letissier", "kipiani", "sparwasser", "vandekerkhof"];
 
 /*
   Categorie di storia di vita. Un giocatore può stare in più categorie:
@@ -45,5 +45,6 @@ VFP.tags = {
   yearwood: ["una-notte"],
   letissier: ["bandiere", "idoli-campioni"],
   kipiani: ["bandiere", "treno-perso", "vite-spezzate"],
-  sparwasser: ["una-notte", "bandiere"]
+  sparwasser: ["una-notte", "bandiere"],
+  vandekerkhof: ["treno-perso", "una-notte"]
 };
