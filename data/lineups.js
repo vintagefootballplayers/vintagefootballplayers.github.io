@@ -30,6 +30,8 @@ VFP.lineups = [
     title: { it: "La migliore Argentina di tutti i tempi", en: "Argentina's all-time best XI" },
     formation: "4-2-3-1",
     color: "#75aadb", ink: "#0b1f3a",
+    poster: { file: "assets/img/formazioni/argentina/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
       { name: "Ubaldo Fillol" },
       { name: "Javier Zanetti" },
