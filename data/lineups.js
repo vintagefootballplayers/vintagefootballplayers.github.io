@@ -191,6 +191,8 @@ VFP.lineups = [
     title: { it: "L'Europa degli anni '70", en: "Europe's 1970s XI" },
     formation: "4-3-3",
     color: "#003399", ink: "#ffcc00",
+    poster: { file: "assets/img/formazioni/europa70/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
       { name: "Dino Zoff", nat: "ITA", number: 1,
         photo: { file: "assets/img/formazioni/europa70/zoff.jpg", source: "Dino_Zoff_%281974%29.jpg", author: "Bert Verhoeff / Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } },
