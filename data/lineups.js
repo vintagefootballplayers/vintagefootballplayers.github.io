@@ -52,6 +52,8 @@ VFP.lineups = [
     title: { it: "La migliore Austria di tutti i tempi", en: "Austria's all-time best XI" },
     formation: "4-2-4",
     color: "#c8102e", ink: "#ffffff",
+    poster: { file: "assets/img/formazioni/austria/poster.jpg", width: 1200, height: 1611,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
       { name: "Friedrich Koncilia" },
       { name: "Gerhard Hanappi" },
