@@ -305,5 +305,48 @@ VFP.lineups = [
         role: { it: "Ala sinistra", en: "Left winger" },
         alt: [{ name: "Javier Fragoso", nat: "MEX" }, { name: "Víctor Rangel", nat: "MEX" }, { name: "Buzz Parsons", nat: "CAN" }] }
     ]
+  },
+  {
+    slug: "africa70",
+    title: { it: "L'Africa degli anni '70", en: "Africa's 1970s XI" },
+    formation: "4-3-3",
+    color: "#1f4d1a", ink: "#e2c26a",
+    poster: { file: "assets/img/formazioni/africa70/poster.jpg", width: 1200, height: 1789,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
+    xi: [
+      { name: "Thomas N'Kono", nat: "CMR", number: 1,
+        role: { it: "Portiere", en: "Goalkeeper" },
+        alt: [{ name: "Sadok Sassi \"Attouga\"", nat: "TUN" }, { name: "Kazadi Mwamba", nat: "ZAI" }, { name: "Emmanuel Okala", nat: "NGA" }, { name: "Allal Ben Kassou", nat: "MAR" }] },
+      { name: "Mwepu Ilunga", nat: "ZAI", number: 2,
+        role: { it: "Terzino destro", en: "Right-back" },
+        alt: [{ name: "Mokhtar Dhouieb", nat: "TUN" }, { name: "John Eshun", nat: "GHA" }, { name: "Larbi Aherdane", nat: "MAR" }, { name: "Hany Moustafa", nat: "EGY" }] },
+      { name: "Bwanga Tshimen", nat: "ZAI", number: 4,
+        role: { it: "Centrale destro / libero", en: "Right centre-back / sweeper" },
+        alt: [{ name: "Lobilo Boba", nat: "ZAI" }, { name: "Amor Jebali", nat: "TUN" }, { name: "Moustafa Younis", nat: "EGY" }, { name: "Moulay Driss Khanoussi", nat: "MAR" }] },
+      { name: "Christian Chukwu", nat: "NGA", number: 5,
+        role: { it: "Centrale sinistro / stopper", en: "Left centre-back / stopper" },
+        alt: [{ name: "Lobilo Boba", nat: "ZAI" }, { name: "Moustafa Younis", nat: "EGY" }, { name: "Amor Jebali", nat: "TUN" }, { name: "Kamel Chebli", nat: "TUN" }] },
+      { name: "Ali Kaabi", nat: "TUN", number: 3,
+        role: { it: "Terzino sinistro", en: "Left-back" },
+        alt: [{ name: "Godwin Odiye", nat: "NGA" }, { name: "Mohamed El Filali", nat: "MAR" }, { name: "Mokhtar Dhouieb", nat: "TUN" }, { name: "Ngoie Kafula", nat: "ZAI" }] },
+      { name: "Karim Abdul Razak", short: "Abdul Razak", nat: "GHA", number: 8,
+        role: { it: "Mezzala destra", en: "Right inside midfielder" },
+        alt: [{ name: "Ibrahim Sunday", nat: "GHA" }, { name: "Hassan Shehata", nat: "EGY" }, { name: "Paul Moukila", nat: "CGO" }, { name: "Papa Camara", nat: "GUI" }] },
+      { name: "Chérif Souleymane", short: "Souleymane", nat: "GUI", number: 6,
+        role: { it: "Mediano / regista", en: "Holding midfielder / deep playmaker" },
+        alt: [{ name: "Ibrahim Sunday", nat: "GHA" }, { name: "Kidumu Mantantu", nat: "ZAI" }, { name: "Muda Lawal", nat: "NGA" }, { name: "Farouk Gaafar", nat: "EGY" }] },
+      { name: "Tarak Dhiab", nat: "TUN", number: 10,
+        role: { it: "Mezzala sinistra / trequartista", en: "Left inside midfielder / playmaker" },
+        alt: [{ name: "Mahmoud El Khatib", nat: "EGY" }, { name: "Hassan Shehata", nat: "EGY" }, { name: "Paul Moukila", nat: "CGO" }, { name: "Mohammed Polo", nat: "GHA" }] },
+      { name: "Roger Milla", player: "milla", nat: "CMR", number: 7,
+        role: { it: "Ala destra", en: "Right winger" },
+        alt: [{ name: "Segun Odegbami", nat: "NGA" }, { name: "Jean-Pierre Tokoto", nat: "CMR" }, { name: "Kakoko Etepé", nat: "ZAI" }, { name: "Temime Lahzami", nat: "TUN" }] },
+      { name: "Salif Keïta", short: "Keïta", nat: "MLI", number: 9,
+        role: { it: "Centravanti", en: "Centre-forward" },
+        alt: [{ name: "Laurent Pokou", nat: "CIV" }, { name: "Ndaye Mulamba", nat: "ZAI" }, { name: "Mahmoud El Khatib", nat: "EGY" }, { name: "François M'Pelé", nat: "CGO" }] },
+      { name: "Ahmed Faras", nat: "MAR", number: 11,
+        role: { it: "Ala sinistra", en: "Left winger" },
+        alt: [{ name: "Laurent Pokou", nat: "CIV" }, { name: "Mustapha Dahleb", nat: "ALG" }, { name: "Mohammed Polo", nat: "GHA" }, { name: "Mamadou Aliou Keïta", nat: "GUI" }] }
+    ]
   }
 ];
