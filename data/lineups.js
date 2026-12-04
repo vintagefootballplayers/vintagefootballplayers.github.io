@@ -69,6 +69,8 @@ VFP.lineups = [
     title: { it: "La nazionale CONCACAF di tutti i tempi", en: "CONCACAF's all-time XI" },
     formation: "4-4-2",
     color: "#006847", ink: "#ffffff",
+    poster: { file: "assets/img/formazioni/concacaf/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
       { name: "Keylor Navas", nat: "CRC", number: 1 },
       { name: "Steve Cherundolo", nat: "USA", number: 2 },
