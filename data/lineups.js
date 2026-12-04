@@ -262,5 +262,48 @@ VFP.lineups = [
         role: { it: "Ala sinistra", en: "Left winger" },
         alt: [{ name: "Paulo Cézar Caju", nat: "BRA" }, { name: "Oscar Ortiz", nat: "ARG" }, { name: "Juan Carlos Oblitas", nat: "PER" }, { name: "Oscar Más", nat: "ARG" }] }
     ]
+  },
+  {
+    slug: "concacaf70",
+    title: { it: "La CONCACAF degli anni '70", en: "CONCACAF's 1970s XI" },
+    formation: "4-3-3",
+    color: "#0b5a2c", ink: "#e2c26a",
+    poster: { file: "assets/img/formazioni/concacaf70/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
+    xi: [
+      { name: "Ignacio Calderón", nat: "MEX", number: 1,
+        role: { it: "Portiere", en: "Goalkeeper" },
+        alt: [{ name: "Henri Françillon", nat: "HAI" }, { name: "Pilar Reyes", nat: "MEX" }, { name: "Arnie Mausser", nat: "USA" }, { name: "Raúl Magaña", nat: "SLV" }] },
+      { name: "Bob Lenarduzzi", nat: "CAN", number: 2,
+        role: { it: "Terzino destro", en: "Right-back" },
+        alt: [{ name: "José Vantolrá", nat: "MEX" }, { name: "Arsène Auguste", nat: "HAI" }, { name: "Jesús Martínez", nat: "MEX" }, { name: "Roberto Rivas", nat: "SLV" }] },
+      { name: "Gustavo Peña", nat: "MEX", number: 4,
+        role: { it: "Centrale destro / libero", en: "Right centre-back / sweeper" },
+        alt: [{ name: "Pierre Bayonne", nat: "HAI" }, { name: "Werner Roth", nat: "USA" }, { name: "Alfredo Tena", nat: "MEX" }, { name: "Wilner Nazaire", nat: "HAI" }] },
+      { name: "Javier Guzmán", nat: "MEX", number: 5,
+        role: { it: "Centrale sinistro / stopper", en: "Left centre-back / stopper" },
+        alt: [{ name: "Alfredo Tena", nat: "MEX" }, { name: "Wilner Nazaire", nat: "HAI" }, { name: "Salvador Mariona", nat: "SLV" }, { name: "Mario Pérez", nat: "MEX" }] },
+      { name: "Arturo Vázquez Ayala", short: "Vázquez Ayala", nat: "MEX", number: 3,
+        role: { it: "Terzino sinistro", en: "Left-back" },
+        alt: [{ name: "Bruce Wilson", nat: "CAN" }, { name: "Ernst Jean-Joseph", nat: "HAI" }, { name: "Mario Pérez", nat: "MEX" }, { name: "Guillermo Hernández", nat: "MEX" }] },
+      { name: "Ramón Maradiaga", nat: "HON", number: 8,
+        role: { it: "Mezzala destra", en: "Right inside midfielder" },
+        alt: [{ name: "Philippe Vorbe", nat: "HAI" }, { name: "Mario Velarde", nat: "MEX" }, { name: "Cristóbal Ortega", nat: "MEX" }, { name: "Asdrúbal Paniagua", nat: "CRC" }] },
+      { name: "Leonardo Cuéllar", nat: "MEX", number: 6,
+        role: { it: "Mediano / regista", en: "Holding midfielder / deep playmaker" },
+        alt: [{ name: "Héctor Pulido", nat: "MEX" }, { name: "Antonio de la Torre", nat: "MEX" }, { name: "Rick Davis", nat: "USA" }, { name: "Eddy Antoine", nat: "HAI" }] },
+      { name: "Jorge \"Mágico\" González", short: "Mágico", player: "gonzalez", nat: "SLV", number: 10,
+        role: { it: "Mezzala sinistra / trequartista", en: "Left inside midfielder / playmaker" },
+        alt: [{ name: "Tomás Boy", nat: "MEX" }, { name: "Javier Valdivia", nat: "MEX" }, { name: "Guy Saint-Vil", nat: "HAI" }, { name: "Julie Veee", nat: "USA" }] },
+      { name: "Emmanuel Sanon", nat: "HAI", number: 7,
+        role: { it: "Ala destra", en: "Right winger" },
+        alt: [{ name: "Horacio López Salgado", nat: "MEX" }, { name: "Warren Archibald", nat: "TRI" }, { name: "Juan Ramón Martínez", nat: "SLV" }, { name: "Víctor Rangel", nat: "MEX" }] },
+      { name: "Hugo Sánchez", nat: "MEX", number: 9,
+        role: { it: "Centravanti", en: "Centre-forward" },
+        alt: [{ name: "Enrique Borja", nat: "MEX" }, { name: "Oscar Sánchez", nat: "GUA" }, { name: "Kyle Rote Jr.", nat: "USA" }, { name: "Aaron Padilla", nat: "MEX" }] },
+      { name: "Steve David", nat: "TRI", number: 11,
+        role: { it: "Ala sinistra", en: "Left winger" },
+        alt: [{ name: "Javier Fragoso", nat: "MEX" }, { name: "Víctor Rangel", nat: "MEX" }, { name: "Buzz Parsons", nat: "CAN" }] }
+    ]
   }
 ];
