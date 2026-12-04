@@ -89,6 +89,8 @@ VFP.lineups = [
     title: { it: "Il Brasile migliore di tutti i tempi", en: "Brazil's all-time best XI" },
     formation: "4-2-4",
     color: "#ffdc02", ink: "#00562a",
+    poster: { file: "assets/img/formazioni/brasile/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
       { name: "Gilmar", number: 1,
       photo: { file: "assets/img/formazioni/brasile/gilmar.jpg", source: "Gilmar_(cropped).jpg", author: "Aftonbladet", license: { it: "Pubblico dominio", en: "Public domain" } } },
