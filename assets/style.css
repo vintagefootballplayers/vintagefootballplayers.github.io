@@ -279,6 +279,8 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 .lu-grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 @media (max-width: 860px) { .lu-grid { grid-template-columns: 1fr; } }
 
+.lu-poster { display: block; }
+.lu-poster img { display: block; width: 100%; height: auto; }
 .pitch {
   position: relative; aspect-ratio: 68 / 92; width: 100%;
   background: var(--c); color: var(--k);

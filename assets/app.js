@@ -285,6 +285,11 @@
         }).join("") + '</div>';
       }).join("") + '</div>';
   }
+  /* poster al posto del campo disegnato, se la formazione ne ha uno */
+  function luPoster(l) {
+    var p = l.poster;
+    return '<a class="lu-poster" href="' + esc(p.file) + '" target="_blank" rel="noopener"><img src="' + esc(p.file) + '" alt="' + esc(L(l.title) + " (" + l.formation + "): " + l.xi.map(function (x) { return x.name; }).join(", ")) + '"' + (p.width ? ' width="' + p.width + '" height="' + p.height + '"' : "") + '></a>';
+  }
   function lineupCards() {
     return '<div class="lu-cards">' + lineups().map(function (l) {
       return '<a class="lu-card" style="' + cvars(l) + '" href="' + lHref(l.slug) + '">' + pitch(l, true) +
@@ -311,7 +316,8 @@
       return pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name);
     }).join(", ") + '</p>' : "") +
       (l.coach ? '<h3>' + t("coach") + '</h3><p>' + esc(l.coach.name) + (l.coach.nat ? ' <span class="nat mono">' + esc(l.coach.nat) + '</span>' : "") + '</p>' : "") +
-      (l.xi.some(function (x) { return x.photo; }) ? '<h3>' + t("photos") + '</h3><ul class="lu-credits">' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
+      (l.poster && l.poster.credit ? '<p class="lu-credits">' + esc(L(l.poster.credit)) + '</p>' : "") +
+      (!l.poster && l.xi.some(function (x) { return x.photo; }) ? '<h3>' + t("photos") + '</h3><ul class="lu-credits">' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
         var f = x.photo;
         return '<li>' + (f.source ? '<a href="' + commons(f.source) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + ': ' + esc(L(f.author)) + ' · ' + esc(L(f.license)) + '</li>';
       }).join("") + '</ul>' : "");
@@ -327,7 +333,7 @@
       '<span class="mono lu-mod">' + esc(l.formation) + '</span><h1>' + esc(L(l.title)) + '</h1>' +
       (l.intro ? L(l.intro).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join("") : "") +
       '</div></section>' +
-      '<section class="sec"><div class="wrap lu-grid">' + pitch(l) +
+      '<section class="sec"><div class="wrap lu-grid">' + (l.poster ? luPoster(l) : pitch(l)) +
       '<div><div class="sec-head"><h2>' + t("xi") + '</h2></div><ol class="lu-list">' + list + '</ol>' + extra + '</div></div></section>' +
       pager
     );

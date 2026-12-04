@@ -218,7 +218,8 @@ if (lineups.length) {
         '<h2>' + LU[lang].xi + '</h2><ol>' + l.xi.map(function (x) { return '<li>' + luName(x, lang) + (x.note ? ': ' + esc(L(x.note, lang)) : "") + '</li>'; }).join("") + '</ol>' +
         (l.bench && l.bench.length ? '<h2>' + LU[lang].bench + '</h2><p>' + l.bench.map(function (x) { return luName(x, lang); }).join(", ") + '</p>' : "") +
         (l.coach ? '<h2>' + LU[lang].coach + '</h2><p>' + esc(l.coach.name) + '</p>' : "") +
-        (l.xi.some(function (x) { return x.photo; }) ? '<h2>' + LU[lang].photos + '</h2><ul>' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
+        (l.poster ? '<p><img src="' + esc(l.poster.file) + '" alt="' + esc(L(l.title, lang)) + '" width="' + l.poster.width + '" height="' + l.poster.height + '" style="max-width:100%;height:auto"></p>' + (l.poster.credit ? '<p>' + esc(L(l.poster.credit, lang)) + '</p>' : "") : "") +
+        (!l.poster && l.xi.some(function (x) { return x.photo; }) ? '<h2>' + LU[lang].photos + '</h2><ul>' + l.xi.filter(function (x) { return x.photo; }).map(function (x) {
           return '<li>' + esc(x.name) + ': ' + esc(L(x.photo.author, lang)) + ', ' + esc(L(x.photo.license, lang)) + (x.photo.source ? ', <a href="https://commons.wikimedia.org/wiki/File:' + esc(x.photo.source) + '" rel="nofollow">Wikimedia Commons</a>' : "") + '</li>';
         }).join("") + '</ul>' : "") +
         '<h2>' + LU[lang].h1 + '</h2>' + luList(lang) + '</article></div>\n';
@@ -226,7 +227,7 @@ if (lineups.length) {
         lang: lang, base: lang === "en" ? "../../../" : "../../",
         title: L(l.title, lang) + " · " + LU[lang].h1 + " · " + NAME, ogTitle: L(l.title, lang), desc: desc.length > 300 ? desc.slice(0, 297) + "..." : desc,
         url: url(lang, "formazioni/" + l.slug), it: url("it", "formazioni/" + l.slug), en: url("en", "formazioni/" + l.slug),
-        page: { slug: "formazioni/" + l.slug, lang: lang }
+        page: { slug: "formazioni/" + l.slug, lang: lang }, image: l.poster ? SITE + l.poster.file : null
       }) + body + foot());
     });
   });

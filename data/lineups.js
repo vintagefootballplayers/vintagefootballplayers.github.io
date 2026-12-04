@@ -17,6 +17,8 @@
                  author: "...", license: "..." } }                    se una formazione ha foto, chi non
                                                                       ce l'ha mostra le iniziali
     ],
+    poster: { file: "assets/img/...", width: 1200, height: 1607,    facoltativo: immagine al posto del
+              credit: { it: "...", en: "..." } },                    campo disegnato (e dei crediti foto)
     bench: [ { name: "...", player: "..." } ],   facoltativa
     coach: { name: "..." }                       facoltativo
   }
@@ -147,6 +149,8 @@ VFP.lineups = [
     title: { it: "La migliore URSS di sempre", en: "The USSR's all-time best XI" },
     formation: "4-3-3",
     color: "#a8001c", ink: "#ffd23f",
+    poster: { file: "assets/img/formazioni/urss/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
       { name: "Rinat Dasaev", number: 1,
         photo: { file: "assets/img/formazioni/urss/dasaev.jpg", source: "Rinat_Dasaev.jpg", author: "Дмитрий Голубович", license: "CC BY-SA 3.0" } },
