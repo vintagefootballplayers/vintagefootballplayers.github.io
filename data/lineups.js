@@ -348,5 +348,48 @@ VFP.lineups = [
         role: { it: "Ala sinistra", en: "Left winger" },
         alt: [{ name: "Laurent Pokou", nat: "CIV" }, { name: "Mustapha Dahleb", nat: "ALG" }, { name: "Mohammed Polo", nat: "GHA" }, { name: "Mamadou Aliou Keïta", nat: "GUI" }] }
     ]
+  },
+  {
+    slug: "europa3545",
+    title: { it: "L'Europa 1935-1945", en: "Europe's 1935-1945 XI" },
+    formation: "4-3-3",
+    color: "#14213d", ink: "#d4af37",
+    poster: { file: "assets/img/formazioni/europa3545/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
+    xi: [
+      { name: "František Plánička", nat: "CSK", number: 1,
+        role: { it: "Portiere", en: "Goalkeeper" },
+        alt: [{ name: "Aldo Olivieri", nat: "ITA" }, { name: "Frank Swift", nat: "ENG" }, { name: "Hans Jakob", nat: "GER" }, { name: "Antal Szabó", nat: "HUN" }] },
+      { name: "Alfredo Foni", nat: "ITA", number: 2,
+        role: { it: "Terzino destro", en: "Right-back" },
+        alt: [{ name: "Paul Janes", nat: "GER" }, { name: "George Male", nat: "ENG" }, { name: "Karl Sesta", nat: "AUT" }, { name: "Jaroslav Burgr", nat: "CSK" }] },
+      { name: "Severino Minelli", nat: "SUI", number: 4,
+        role: { it: "Centrale destro", en: "Right centre-back" },
+        alt: [{ name: "Ferdinand Daučík", nat: "CSK" }, { name: "Reinhold Münzenberg", nat: "GER" }, { name: "Jacinto Quincoces", nat: "ESP" }] },
+      { name: "Stan Cullis", nat: "ENG", number: 5,
+        role: { it: "Centrale sinistro", en: "Left centre-back" },
+        alt: [{ name: "Reinhold Münzenberg", nat: "GER" }, { name: "Ferdinand Daučík", nat: "CSK" }, { name: "Eraldo Monzeglio", nat: "ITA" }, { name: "Lajos Korányi", nat: "HUN" }] },
+      { name: "Pietro Rava", nat: "ITA", number: 3,
+        role: { it: "Terzino sinistro", en: "Left-back" },
+        alt: [{ name: "Eddie Hapgood", nat: "ENG" }, { name: "Sándor Bíró", nat: "HUN" }, { name: "Karl Sesta", nat: "AUT" }, { name: "Etienne Mattler", nat: "FRA" }] },
+      { name: "György Sárosi", nat: "HUN", number: 8,
+        role: { it: "Mezzala destra", en: "Right inside forward" },
+        alt: [{ name: "Giovanni Ferrari", nat: "ITA" }, { name: "Fritz Walter", nat: "GER" }, { name: "Raich Carter", nat: "ENG" }, { name: "Jean Nicolas", nat: "FRA" }] },
+      { name: "Valentino Mazzola", nat: "ITA", number: 6,
+        role: { it: "Mediano / centromediano", en: "Half-back / centre-half" },
+        alt: [{ name: "Michele Andreolo", nat: "ITA" }, { name: "Andreas Kupfer", nat: "GER" }, { name: "Josef Košťálek", nat: "CSK" }, { name: "Walter Nausch", nat: "AUT" }, { name: "Cliff Britton", nat: "ENG" }] },
+      { name: "Giuseppe Meazza", nat: "ITA", number: 10,
+        role: { it: "Mezzala sinistra / trequartista", en: "Left inside forward / playmaker" },
+        alt: [{ name: "Matthias Sindelar", nat: "AUT" }, { name: "Gyula Zsengellér", nat: "HUN" }, { name: "Alex James", nat: "SCO" }] },
+      { name: "Stanley Matthews", nat: "ENG", number: 7,
+        role: { it: "Ala destra", en: "Right winger" },
+        alt: [{ name: "Amedeo Biavati", nat: "ITA" }, { name: "Ernst Lehner", nat: "GER" }, { name: "Piero Pasinati", nat: "ITA" }, { name: "Géza Toldi", nat: "HUN" }] },
+      { name: "Silvio Piola", nat: "ITA", number: 9,
+        role: { it: "Centravanti", en: "Centre-forward" },
+        alt: [{ name: "Josef Bican", nat: "CSK" }, { name: "Tommy Lawton", nat: "ENG" }, { name: "Gyula Zsengellér", nat: "HUN" }, { name: "Ernest Wilimowski", nat: "POL" }] },
+      { name: "Oldřich Nejedlý", nat: "CSK", number: 11,
+        role: { it: "Ala sinistra", en: "Left winger" },
+        alt: [{ name: "Cliff Bastin", nat: "ENG" }, { name: "Gino Colaussi", nat: "ITA" }, { name: "Antonín Puč", nat: "CSK" }, { name: "Josef Bican", nat: "CSK" }] }
+    ]
   }
 ];
