@@ -13,6 +13,8 @@
         number: 10,                                                 numero di maglia, facoltativo
         nat: "SRB",                                                 sigla FIFA della nazionale, facoltativa
         note: { it: "...", en: "..." },                             facoltativa
+        role: { it: "Portiere", en: "Goalkeeper" },                 ruolo, facoltativo
+        alt: [ { name: "...", nat: "URU", player: "..." } ],        alternative per il ruolo, facoltative
         photo: { file: "assets/img/...", source: "File_Commons.jpg",   facoltativa: icona tonda sul campo;
                  author: "...", license: "..." } }                    se una formazione ha foto, chi non
                                                                       ce l'ha mostra le iniziali
@@ -216,6 +218,49 @@ VFP.lineups = [
         photo: { file: "assets/img/formazioni/europa70/muller.jpg", source: "Gerd_M%C3%BCller_M%C3%A9xico_70.png", author: "Panini", license: { it: "Pubblico dominio", en: "Public domain" } } },
       { name: "Dragan Džajić", player: "dzajic", nat: "YUG", number: 11,
         photo: { file: "assets/img/formazioni/europa70/dzajic.jpg", source: "Dragan_D%C5%BEaji%C4%87_%28cropped%29.jpg", author: "Anefo, Nationaal Archief", license: "CC BY-SA 3.0 nl" } }
+    ]
+  },
+  {
+    slug: "sudamerica70",
+    title: { it: "Il Sudamerica degli anni '70", en: "South America's 1970s XI" },
+    formation: "4-3-3",
+    color: "#0b4d2b", ink: "#f2c230",
+    poster: { file: "assets/img/formazioni/sudamerica70/poster.jpg", width: 1200, height: 1607,
+              credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
+    xi: [
+      { name: "Ubaldo Fillol", nat: "ARG", number: 1,
+        role: { it: "Portiere", en: "Goalkeeper" },
+        alt: [{ name: "Ladislao Mazurkiewicz", nat: "URU" }, { name: "Emerson Leão", nat: "BRA" }, { name: "Félix", nat: "BRA" }, { name: "Hugo Gatti", nat: "ARG" }] },
+      { name: "Carlos Alberto Torres", short: "Carlos Alberto", nat: "BRA", number: 2,
+        role: { it: "Terzino destro", en: "Right-back" },
+        alt: [{ name: "Nelinho", nat: "BRA" }, { name: "Jorge Olguín", nat: "ARG" }, { name: "Vicente Pernía", nat: "ARG" }, { name: "Luis Ubiña", nat: "URU" }] },
+      { name: "Elías Figueroa", player: "figueroa", nat: "CHI", number: 4,
+        role: { it: "Centrale destro / libero", en: "Right centre-back / sweeper" },
+        alt: [{ name: "Héctor Chumpitaz", nat: "PER" }, { name: "Luís Pereira", nat: "BRA" }, { name: "Brito", nat: "BRA" }, { name: "Luis Galván", nat: "ARG" }] },
+      { name: "Daniel Passarella", nat: "ARG", number: 5,
+        role: { it: "Centrale sinistro / stopper", en: "Left centre-back / stopper" },
+        alt: [{ name: "Roberto Perfumo", nat: "ARG" }, { name: "Wilson Piazza", nat: "BRA" }, { name: "Atilio Ancheta", nat: "URU" }, { name: "Francisco Sá", nat: "ARG" }] },
+      { name: "Alberto Tarantini", nat: "ARG", number: 3,
+        role: { it: "Terzino sinistro", en: "Left-back" },
+        alt: [{ name: "Marinho Chagas", nat: "BRA" }, { name: "Everaldo", nat: "BRA" }, { name: "Ricardo Pavoni", nat: "URU" }, { name: "Jorge Carrascosa", nat: "ARG" }] },
+      { name: "Teófilo Cubillas", nat: "PER", number: 8,
+        role: { it: "Mezzala / trequartista", en: "Inside forward / playmaker" },
+        alt: [{ name: "Zico", nat: "BRA" }, { name: "Osvaldo Ardiles", nat: "ARG" }, { name: "Ricardo Bochini", nat: "ARG" }, { name: "Norberto Alonso", nat: "ARG" }] },
+      { name: "Gérson", nat: "BRA", number: 6,
+        role: { it: "Mediano / regista", en: "Holding midfielder / deep playmaker" },
+        alt: [{ name: "Paulo Roberto Falcão", nat: "BRA" }, { name: "Clodoaldo", nat: "BRA" }, { name: "Américo Gallego", nat: "ARG" }, { name: "Toninho Cerezo", nat: "BRA" }] },
+      { name: "Pelé", nat: "BRA", number: 10,
+        role: { it: "Trequartista / seconda punta", en: "Attacking midfielder / second striker" },
+        alt: [{ name: "Pedro Rocha", nat: "URU" }, { name: "Ademir da Guia", nat: "BRA" }, { name: "Dirceu", nat: "BRA" }, { name: "José Omar Pastoriza", nat: "ARG" }] },
+      { name: "Jairzinho", nat: "BRA", number: 7,
+        role: { it: "Ala destra", en: "Right winger" },
+        alt: [{ name: "René Houseman", nat: "ARG" }, { name: "Daniel Bertoni", nat: "ARG" }, { name: "Willington Ortiz", nat: "COL" }, { name: "Luis Cubilla", nat: "URU" }] },
+      { name: "Mario Kempes", nat: "ARG", number: 9,
+        role: { it: "Centravanti", en: "Centre-forward" },
+        alt: [{ name: "Tostão", nat: "BRA" }, { name: "Fernando Morena", nat: "URU" }, { name: "Carlos Caszely", nat: "CHI" }, { name: "Roberto Dinamite", nat: "BRA" }] },
+      { name: "Rivellino", nat: "BRA", number: 11,
+        role: { it: "Ala sinistra", en: "Left winger" },
+        alt: [{ name: "Paulo Cézar Caju", nat: "BRA" }, { name: "Oscar Ortiz", nat: "ARG" }, { name: "Juan Carlos Oblitas", nat: "PER" }, { name: "Oscar Más", nat: "ARG" }] }
     ]
   }
 ];

@@ -27,7 +27,7 @@
       notFound: "Giocatore non trovato.",
       lineups: "Formazioni", allLineups: "Tutte le formazioni",
       lineupsLede: "Formazioni a tema scelte da me: undici giocatori, un modulo e il perché di ogni scelta.",
-      xi: "Gli undici", bench: "Panchina", coach: "Allenatore", seeProfile: "Scheda"
+      xi: "Gli undici", bench: "Panchina", coach: "Allenatore", seeProfile: "Scheda", altern: "Alternative"
     },
     en: {
       players: "Players", about: "About", home: "All players",
@@ -51,7 +51,7 @@
       notFound: "Player not found.",
       lineups: "Line-ups", allLineups: "All line-ups",
       lineupsLede: "Themed line-ups I picked myself: eleven players, a formation and the reason for each choice.",
-      xi: "The eleven", bench: "Bench", coach: "Coach", seeProfile: "Profile"
+      xi: "The eleven", bench: "Bench", coach: "Coach", seeProfile: "Profile", altern: "Alternatives"
     }
   };
 
@@ -309,7 +309,12 @@
     var list = order.map(function (i) { var x = l.xi[i];
       var pl = x.player && VFP.players[x.player];
       return '<li><b class="mono">' + nums[i] + '</b><div><strong>' + (pl ? '<a href="' + pHref(pl.slug) + '">' + esc(x.name) + '</a>' : esc(x.name)) + '</strong>' + (x.nat ? ' <span class="nat mono">' + esc(x.nat) + '</span>' : "") +
-        (x.note ? '<p>' + esc(L(x.note)) + '</p>' : "") + '</div></li>';
+        (x.role ? '<span class="lu-role">' + esc(L(x.role)) + '</span>' : "") +
+        (x.note ? '<p>' + esc(L(x.note)) + '</p>' : "") +
+        (x.alt && x.alt.length ? '<p class="lu-alt"><span>' + t("altern") + ':</span> ' + x.alt.map(function (a) {
+          var ap = a.player && VFP.players[a.player];
+          return '<span class="nw">' + (ap ? '<a href="' + pHref(ap.slug) + '">' + esc(a.name) + '</a>' : esc(a.name)) + (a.nat ? ' <span class="nat mono">' + esc(a.nat) + '</span>' : "") + '</span>';
+        }).join(", ") + '</p>' : "") + '</div></li>';
     }).join("");
     var extra = (l.bench && l.bench.length ? '<h3>' + t("bench") + '</h3><p>' + l.bench.map(function (x) {
       var pl = x.player && VFP.players[x.player];

@@ -190,8 +190,8 @@ players.forEach(function (p) {
 
 /* formazioni */
 var LU = {
-  it: { title: "Formazioni a tema · " + NAME, desc: "Formazioni a tema di tutti i tempi: undici giocatori, un modulo e il perché di ogni scelta.", h1: "Formazioni", xi: "Gli undici", bench: "Panchina", coach: "Allenatore", photos: "Foto" },
-  en: { title: "Themed line-ups · " + NAME, desc: "All-time themed line-ups: eleven players, a formation and the reason for each choice.", h1: "Line-ups", xi: "The eleven", bench: "Bench", coach: "Coach", photos: "Photos" }
+  it: { title: "Formazioni a tema · " + NAME, desc: "Formazioni a tema di tutti i tempi: undici giocatori, un modulo e il perché di ogni scelta.", h1: "Formazioni", xi: "Gli undici", bench: "Panchina", coach: "Allenatore", photos: "Foto", altern: "Alternative" },
+  en: { title: "Themed line-ups · " + NAME, desc: "All-time themed line-ups: eleven players, a formation and the reason for each choice.", h1: "Line-ups", xi: "The eleven", bench: "Bench", coach: "Coach", photos: "Photos", altern: "Alternatives" }
 };
 function luList(lang) {
   return '<ul>' + lineups.map(function (l) {
@@ -215,7 +215,8 @@ if (lineups.length) {
       var body = '<div id="app"><article class="static wrap"><p><a href="' + pre + 'formazioni/">' + LU[lang].h1 + '</a></p>' +
         '<h1>' + esc(L(l.title, lang)) + '</h1><p>' + esc(l.formation) + '</p>' +
         (l.intro ? L(l.intro, lang).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join("") : "") +
-        '<h2>' + LU[lang].xi + '</h2><ol>' + l.xi.map(function (x) { return '<li>' + luName(x, lang) + (x.note ? ': ' + esc(L(x.note, lang)) : "") + '</li>'; }).join("") + '</ol>' +
+        '<h2>' + LU[lang].xi + '</h2><ol>' + l.xi.map(function (x) { return '<li>' + luName(x, lang) + (x.nat ? ' (' + esc(x.nat) + ')' : "") + (x.role ? ', ' + esc(L(x.role, lang)) : "") + (x.note ? ': ' + esc(L(x.note, lang)) : "") +
+          (x.alt && x.alt.length ? '<br>' + LU[lang].altern + ': ' + x.alt.map(function (a) { return luName(a, lang) + (a.nat ? ' (' + esc(a.nat) + ')' : ""); }).join(", ") : "") + '</li>'; }).join("") + '</ol>' +
         (l.bench && l.bench.length ? '<h2>' + LU[lang].bench + '</h2><p>' + l.bench.map(function (x) { return luName(x, lang); }).join(", ") + '</p>' : "") +
         (l.coach ? '<h2>' + LU[lang].coach + '</h2><p>' + esc(l.coach.name) + '</p>' : "") +
         (l.poster ? '<p><img src="' + esc(l.poster.file) + '" alt="' + esc(L(l.title, lang)) + '" width="' + l.poster.width + '" height="' + l.poster.height + '" style="max-width:100%;height:auto"></p>' + (l.poster.credit ? '<p>' + esc(L(l.poster.credit, lang)) + '</p>' : "") : "") +
