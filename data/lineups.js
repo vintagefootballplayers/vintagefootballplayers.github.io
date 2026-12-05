@@ -132,6 +132,7 @@ VFP.lineups = [
     title: { it: "La Jugoslavia migliore di tutti i tempi", en: "Yugoslavia's all-time best XI" },
     formation: "4-2-3-1",
     color: "#0c4076", ink: "#ffffff",
+    icon: "assets/img/formazioni/jugoslavia/stemma.png",
     poster: { file: "assets/img/formazioni/jugoslavia/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
