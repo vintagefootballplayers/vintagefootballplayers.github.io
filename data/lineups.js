@@ -167,6 +167,7 @@ VFP.lineups = [
     title: { it: "La migliore URSS di sempre", en: "The USSR's all-time best XI" },
     formation: "4-3-3",
     color: "#a8001c", ink: "#ffd23f",
+    icon: "assets/img/formazioni/urss/stemma.png",
     poster: { file: "assets/img/formazioni/urss/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
