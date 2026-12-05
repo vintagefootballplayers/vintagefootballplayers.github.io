@@ -79,6 +79,7 @@ VFP.lineups = [
     title: { it: "La nazionale CONCACAF di tutti i tempi", en: "CONCACAF's all-time XI" },
     formation: "4-4-2",
     color: "#006847", ink: "#ffffff",
+    icon: "assets/img/formazioni/concacaf/stemma.png",
     poster: { file: "assets/img/formazioni/concacaf/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
