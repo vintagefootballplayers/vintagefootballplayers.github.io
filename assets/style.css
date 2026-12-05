@@ -322,6 +322,8 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
 .lu-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
 .lu-card { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; background: var(--surface); box-shadow: var(--shadow); padding: 12px; text-decoration: none; color: var(--ink); border-left: 8px solid var(--c); }
+.lu-icon { display: flex; align-items: center; justify-content: center; aspect-ratio: 68 / 92; }
+.lu-icon img { display: block; max-width: 100%; max-height: 100%; height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
 .lu-card h3 { font-size: 30px; margin-top: 4px; }
 .lu-card .mono { font-size: 13px; color: var(--muted); }
 .lu-card:hover h3 { color: var(--c); }

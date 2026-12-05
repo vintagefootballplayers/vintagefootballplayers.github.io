@@ -292,7 +292,7 @@
   }
   function lineupCards() {
     return '<div class="lu-cards">' + lineups().map(function (l) {
-      return '<a class="lu-card" style="' + cvars(l) + '" href="' + lHref(l.slug) + '">' + pitch(l, true) +
+      return '<a class="lu-card" style="' + cvars(l) + '" href="' + lHref(l.slug) + '">' + (l.icon ? '<span class="lu-icon"><img src="' + esc(l.icon) + '" alt="" loading="lazy"></span>' : pitch(l, true)) +
         '<div><span class="mono">' + esc(l.formation) + '</span><h3>' + esc(L(l.title)) + '</h3></div></a>';
     }).join("") + '</div>';
   }

@@ -19,6 +19,8 @@
                  author: "...", license: "..." } }                    se una formazione ha foto, chi non
                                                                       ce l'ha mostra le iniziali
     ],
+    icon: "assets/img/formazioni/<slug>/stemma.png",   facoltativo: stemma nell'elenco delle formazioni
+                                              al posto del campetto (PNG trasparente, alto 256px)
     poster: { file: "assets/img/...", width: 1200, height: 1607,    facoltativo: immagine al posto del
               credit: { it: "...", en: "..." } },                    campo disegnato (e dei crediti foto)
     bench: [ { name: "...", player: "..." } ],   facoltativa
@@ -97,6 +99,7 @@ VFP.lineups = [
     title: { it: "Il Brasile migliore di tutti i tempi", en: "Brazil's all-time best XI" },
     formation: "4-2-4",
     color: "#ffdc02", ink: "#00562a",
+    icon: "assets/img/formazioni/brasile/stemma.png",
     poster: { file: "assets/img/formazioni/brasile/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
