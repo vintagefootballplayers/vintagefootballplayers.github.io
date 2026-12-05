@@ -93,6 +93,9 @@ VFP.add({
     { id: "5Ft7EdrAC0Q", title: "Elías Figueroa, the Chilean Beckenbauer" }
   ],
   photos: [
+    { file: "assets/img/figueroa-internacional.jpg",
+      caption: { it: "Con la maglia dell'Internacional di Porto Alegre, dove giocò dal 1972 al 1976.", en: "In the shirt of Internacional of Porto Alegre, where he played from 1972 to 1976." },
+      author: "Foto d'epoca, fonte da verificare", license: "source to be confirmed" },
     { file: "assets/img/figueroa-espana82.jpg", year: 1982,
       caption: { it: "La sua figurina Panini dell'album España 82.", en: "His Panini sticker from the España 82 album." },
       author: "Panini", license: "fonte da verificare / source to be confirmed" },
