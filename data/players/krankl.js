@@ -92,6 +92,9 @@ VFP.add({
     { id: "K87Cejez8S4", title: "Hans Krankl, el goleador: best goals compilation" }
   ],
   photos: [
+    { file: "assets/img/krankl-barcellona.jpg",
+      caption: { it: "Al Camp Nou con la maglia del Barcellona, dove giocò dal 1978 al 1981.", en: "At the Camp Nou in a Barcelona shirt; he played there from 1978 to 1981." },
+      author: "Foto d'epoca, fonte da verificare", license: "source to be confirmed" },
     { file: "Sterspeler_Hans_Krankl%2C_Bestanddeelnr_931-7809.jpg", year: 1981,
       caption: { it: "Krankl all'arrivo del Rapid nei Paesi Bassi per la partita con il PSV, 2 novembre 1981.", en: "Krankl arriving in the Netherlands with Rapid for the game against PSV, 2 November 1981." },
       author: "Hans van Dijk / Anefo, Nationaal Archief", license: "CC0" },
