@@ -34,6 +34,7 @@ VFP.lineups = [
     title: { it: "La migliore Argentina di tutti i tempi", en: "Argentina's all-time best XI" },
     formation: "4-2-3-1",
     color: "#75aadb", ink: "#0b1f3a",
+    icon: "assets/img/formazioni/argentina/stemma.png",
     poster: { file: "assets/img/formazioni/argentina/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -56,6 +57,7 @@ VFP.lineups = [
     title: { it: "La migliore Austria di tutti i tempi", en: "Austria's all-time best XI" },
     formation: "4-2-4",
     color: "#c8102e", ink: "#ffffff",
+    icon: "assets/img/formazioni/austria/stemma.png",
     poster: { file: "assets/img/formazioni/austria/poster.jpg", width: 1200, height: 1611,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -197,6 +199,7 @@ VFP.lineups = [
     title: { it: "L'Europa degli anni '70", en: "Europe's 1970s XI" },
     formation: "4-3-3",
     color: "#003399", ink: "#ffcc00",
+    icon: "assets/img/formazioni/europa70/stemma.png",
     poster: { file: "assets/img/formazioni/europa70/poster-2.jpg", width: 1200, height: 1789,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -229,6 +232,7 @@ VFP.lineups = [
     title: { it: "Il Sudamerica degli anni '70", en: "South America's 1970s XI" },
     formation: "4-3-3",
     color: "#0b4d2b", ink: "#f2c230",
+    icon: "assets/img/formazioni/sudamerica70/stemma.png",
     poster: { file: "assets/img/formazioni/sudamerica70/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -272,6 +276,7 @@ VFP.lineups = [
     title: { it: "La CONCACAF degli anni '70", en: "CONCACAF's 1970s XI" },
     formation: "4-3-3",
     color: "#0b5a2c", ink: "#e2c26a",
+    icon: "assets/img/formazioni/concacaf70/stemma.png",
     poster: { file: "assets/img/formazioni/concacaf70/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -315,6 +320,7 @@ VFP.lineups = [
     title: { it: "L'Africa degli anni '70", en: "Africa's 1970s XI" },
     formation: "4-3-3",
     color: "#1f4d1a", ink: "#e2c26a",
+    icon: "assets/img/formazioni/africa70/stemma.png",
     poster: { file: "assets/img/formazioni/africa70/poster.jpg", width: 1200, height: 1789,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -358,6 +364,7 @@ VFP.lineups = [
     title: { it: "L'Europa 1935-1945", en: "Europe's 1935-1945 XI" },
     formation: "4-3-3",
     color: "#14213d", ink: "#d4af37",
+    icon: "assets/img/formazioni/europa3545/stemma.png",
     poster: { file: "assets/img/formazioni/europa3545/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -403,6 +410,7 @@ VFP.lineups = [
              en: ["A world XI of players born between 1901 and 1927."] },
     formation: "4-3-3",
     color: "#5a4325", ink: "#e8c97a",
+    icon: "assets/img/formazioni/greatest-generation/stemma.png",
     poster: { file: "assets/img/formazioni/greatest-generation/poster.jpg", width: 1200, height: 1607,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
@@ -448,6 +456,7 @@ VFP.lineups = [
              en: ["A world XI of players born between 1928 and 1945."] },
     formation: "4-3-3",
     color: "#6e1c1c", ink: "#e8c97a",
+    icon: "assets/img/formazioni/generazione-silenziosa/stemma.png",
     poster: { file: "assets/img/formazioni/generazione-silenziosa/poster.jpg", width: 896, height: 1200,
               credit: { it: "Illustrazione generata con Gemini", en: "Illustration generated with Gemini" } },
     xi: [
