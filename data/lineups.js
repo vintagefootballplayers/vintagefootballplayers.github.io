@@ -548,5 +548,28 @@ VFP.lineups = [
         role: { it: "Seconda punta", en: "Second striker" },
         alt: [{ name: "Paolino Pulici", nat: "Torino" }, { name: "Bruno Giordano", nat: "Lazio" }, { name: "Roberto Boninsegna", nat: "Juventus" }] }
     ]
+  },
+  {
+    slug: "seriea8384",
+    title: { it: "La Top 11 del campionato 1983/84", en: "Top 11 of the 1983/84 Serie A season" },
+    intro: { it: ["I migliori undici della Serie A 1983/84, con le squadre in cui giocavano quella stagione.",
+                  "Lo schieramento: Scirea libero dietro a tre difensori in linea (Gentile, Vierchowod, Cabrini), Pecci mediano, Platini e Zico mezze ali, Bertoni ala destra, Iorio centravanti e Briaschi ala sinistra."],
+             en: ["The best eleven of the 1983/84 Serie A season, with the clubs they played for that year.",
+                  "The shape: Scirea as sweeper behind a flat back three (Gentile, Vierchowod, Cabrini), Pecci as holding midfielder, Platini and Zico as inside forwards, Bertoni on the right wing, Iorio at centre-forward and Briaschi on the left wing."] },
+    formation: "1-3-1-2-3",
+    color: "#14513a", ink: "#e2c26a",
+    xi: [
+      { name: "Claudio Garella", nat: "Verona", number: 1, role: { it: "Portiere", en: "Goalkeeper" } },
+      { name: "Gaetano Scirea", nat: "Juventus", number: 6, role: { it: "Libero", en: "Sweeper" } },
+      { name: "Claudio Gentile", nat: "Juventus", number: 2, role: { it: "Difensore destro", en: "Right defender" } },
+      { name: "Pietro Vierchowod", nat: "Sampdoria", number: 5, role: { it: "Difensore centrale", en: "Centre-back" } },
+      { name: "Antonio Cabrini", nat: "Juventus", number: 3, role: { it: "Difensore sinistro", en: "Left defender" } },
+      { name: "Eraldo Pecci", nat: "Fiorentina", number: 4, role: { it: "Mediano", en: "Holding midfielder" } },
+      { name: "Michel Platini", nat: "Juventus", number: 8, role: { it: "Mezzala destra", en: "Right inside forward" } },
+      { name: "Zico", nat: "Udinese", number: 10, role: { it: "Mezzala sinistra", en: "Left inside forward" } },
+      { name: "Daniel Bertoni", nat: "Fiorentina", number: 7, role: { it: "Ala destra", en: "Right winger" } },
+      { name: "Maurizio Iorio", nat: "Verona", number: 9, role: { it: "Centravanti", en: "Centre-forward" } },
+      { name: "Massimo Briaschi", nat: "Genoa", number: 11, role: { it: "Ala sinistra", en: "Left winger" } }
+    ]
   }
 ];
