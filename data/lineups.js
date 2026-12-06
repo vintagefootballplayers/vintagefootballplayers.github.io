@@ -558,6 +558,9 @@ VFP.lineups = [
                   "The shape: Scirea as sweeper behind a flat back three (Gentile, Vierchowod, Cabrini), Pecci as holding midfielder, Platini and Zico as inside forwards, Bertoni on the right wing, Iorio at centre-forward and Briaschi on the left wing."] },
     formation: "1-3-1-2-3",
     color: "#14513a", ink: "#e2c26a",
+    icon: "assets/img/formazioni/seriea8384/stemma.png",
+    poster: { file: "assets/img/formazioni/seriea8384/poster.jpg", width: 900, height: 1200,
+              credit: { it: "Grafica di Vintage Football Players, foto da Wikipedia", en: "Design by Vintage Football Players, photos from Wikipedia" } },
     xi: [
       { name: "Claudio Garella", nat: "Verona", number: 1, role: { it: "Portiere", en: "Goalkeeper" } },
       { name: "Gaetano Scirea", nat: "Juventus", number: 6, role: { it: "Libero", en: "Sweeper" } },
